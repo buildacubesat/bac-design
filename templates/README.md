@@ -14,7 +14,7 @@ The Build a CubeSat document templates at **v1r1**: the A4 letterhead in English
 
 Nunito Sans 400 at 10.5 pt for the letter, IBM Plex Mono at 8 pt (0.03 em tracking) for the address block, the date and reference table, the eyebrow, the signature role and the footer. Margins 20 mm left and right, the header at 14 mm from the top edge, the text block starting 48 mm down. The page reads, top to bottom: the logo (40 mm wide, the height from the file's own aspect) with the address block right; the recipient; the date, reference and contact as a small mono table (muted labels, strong values); the kicker – the short BAC Yellow dash – before a strong mono eyebrow such as `OFFER · DEV KIT V1`; the subject in Nunito Sans at 14 pt; salutation, paragraphs and closing; the sender in strong ink over the role as a mono label. Spacing sits on the 4 px grid (60 DXA). Footer: a `--border-strong` hairline, then `hello@buildacubesat.space · buildacubesat.space · +41 31 561 93 45` over `UID CHE-172.893.875`, and `Page x of y` right. The date is written `Bern, YYYY-MM-DD`; the German version uses ss, the Gedankenstrich and `Freundliche Grüsse`.
 
-To write a letter: open the file, replace the placeholder lines, save under a new name, export to PDF. The fonts are not embedded in the `.docx` – install them from `../fonts/` on the machine that edits the letter; the PDF export embeds them. In Google Docs the file opens with its layout intact; Nunito Sans and IBM Plex Mono are in the Google Fonts catalogue.
+To write a letter: open the file, replace the placeholder lines, save under a new name, export to PDF. The fonts are not embedded in the `.docx` – install them from `../fonts/` on the machine that edits the letter; the PDF export embeds them. In Google Docs the file opens with its layout intact; Nunito Sans and IBM Plex Mono are in the Google Fonts catalog.
 
 ## 3. Slides
 
@@ -51,7 +51,7 @@ To start a deck: copy the file, delete the sample slides you do not need, add sl
 
 The templates are written by the scripts kept with [`bac-brand-assets`](https://github.com/buildacubesat/bac-utils/tree/main/tools/bac-brand-assets) in bac-utils (`templates/letterhead.js` and `templates/slides.js` on docx-js and pptxgenjs, `marks.py` for the marks (taken from `assets/png/`) and `surfaces.py` for the Mission viewport, `theme.py` for the deck's color scheme); the numbers above are theirs. A change goes into the script, the file is regenerated, and the version moves – a redesigned template is a new `v`, an adjusted one a new `r`.
 
-## 5. Version history
+## 5. Version History
 
 | Version | Date | Change |
 | :-- | :-- | :-- |

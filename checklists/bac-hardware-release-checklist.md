@@ -84,7 +84,7 @@ The steps for releasing one or more boards from a bac-hardware feature branch. C
     - Add DigiKey public list URL as sourcing instructions link
     - Tick **pre-release** if releasing for testing before merge
 
-    *If pre-release: test, push fixes to feature branch, retag (e.g. `rc2`) and update release as needed. Once finalised, create the proper release tag and uncheck pre-release before proceeding.*
+    *If pre-release: test, push fixes to feature branch, retag (e.g. `rc2`) and update release as needed. Once finalized, create the proper release tag and uncheck pre-release before proceeding.*
 
 20. Open the release page and verify tag, artifacts, and release notes look correct
 

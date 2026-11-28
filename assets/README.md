@@ -1,4 +1,4 @@
-# Brand assets
+# Brand Assets
 
 The official Build a CubeSat marks at **v4r1**: the symbol, the wordmark and the logo, each as black, white and `currentColor` SVG. They are BAC Marks of nihil.space GmbH and are not covered by the repository's CC BY-SA 4.0 license; their use is governed by the [BAC Trademark Policy](../guides/bac-trademark-policy.md) (hello@buildacubesat.space).
 

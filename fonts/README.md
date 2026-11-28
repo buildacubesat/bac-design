@@ -12,4 +12,4 @@ Variable files cover every weight the guides use, including the wordmark's 350, 
 
 ## License
 
-All three families are licensed under the SIL Open Font License 1.1 – `OFL-Nunito.txt`, `OFL-NunitoSans.txt`, `OFL-IBMPlexMono.txt` beside the files. The OFL permits bundling, embedding in PDFs and outlining into artwork; it does not permit selling the fonts on their own. The fonts are not BAC Marks and not covered by the repository's CC BY-SA 4.0 licence; they keep their own.
+All three families are licensed under the SIL Open Font License 1.1 – `OFL-Nunito.txt`, `OFL-NunitoSans.txt`, `OFL-IBMPlexMono.txt` beside the files. The OFL permits bundling, embedding in PDFs and outlining into artwork; it does not permit selling the fonts on their own. The fonts are not BAC Marks and not covered by the repository's CC BY-SA 4.0 license; they keep their own.
