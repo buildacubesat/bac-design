@@ -8,7 +8,7 @@ Build a CubeSat – the design guides: the normative text for the BAC identity, 
 | :-- | :-- | :-- |
 | [BAC Identity Guide](guides/bac-identity-guide.md) | 1.7 | Brand, voice, typography, color, form, imagery, the Ops and Mission modes |
 | [BAC Interface Design Guide](guides/bac-interface-design-guide.md) | 1.1 | Interaction, the five-state system, accessibility, components, data visualization, the terminal profile, physical indicators |
-| [BAC Project & Tooling Guide](guides/bac-project-and-tooling-guide.md) | 0.20 | Licensing, contributions and sign-off, versioning, repositories, data formats, status labels, CLI and marimo implementation, documentation process |
+| [BAC Project & Tooling Guide](guides/bac-project-and-tooling-guide.md) | 0.21 | Licensing, contributions and sign-off, versioning, repositories, data formats, status labels, CLI and marimo implementation, documentation process |
 | [BAC Project & Tooling Guide – condensed](guides/bac-project-and-tooling-guide-condensed.md) | follows the three above | The checklist used when reviewing tools |
 | [BAC Trademark Policy](guides/bac-trademark-policy.md) | 1.3 | How others may use the Build a CubeSat and Rocinante names and marks |
 | [BAC Code of Conduct](guides/bac-code-of-conduct.md) | 1.1 | How people treat each other in every BAC repository, on Discord and at events; how to report a problem |
@@ -49,10 +49,11 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md): changes land on a feature branch, and 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.6.1 | 2026-11-28 | Project & Tooling Guide 0.21 in the guide table: the guides alignment of bac-utils written down (status labels for tools and the `RELEASED` rule, 48 lines for every help, the label rule for notebooks, what a short preposition is, American spelling in names, generated files a `--check` compares); the condensed checklist follows. The assets row of 2026-11-26 moves to the top as 1.6.0: it carried 1.5.0, a number the row of 2026-11-11 already has, and sat below 1.4.3. |
+| 1.6.0 | 2026-11-26 | `assets/`: the stacked logo and its badge (2026-11-19), the stacked logo with tagline and the tagline badges for both lockups, written by `bac-brand-assets` 0.4.0 and 0.5.1. Identity Guide 1.6 and 1.7 (§8). |
 | 1.5.1 | 2026-11-12 | BAC Code of Conduct 1.1 in the guide table: the Discord link in §5, Manuel's direct address on nihil.space in §6. |
 | 1.5.0 | 2026-11-11 | The BAC Code of Conduct 1.0 in `guides/` (adapted from Contributor Covenant 3.0) and in the guide table. Project & Tooling Guide 0.20 (§2.12: no CLA, DCO sign-off, inbound equals outbound) and Project Overview 0.5. `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md` and the DCO check in `.github/workflows/dco.yml`; new §6 Contributing. `LICENSE.md` names the new files. |
 | 1.4.3 | 2026-11-03 | Project & Tooling Guide 0.19 and Trademark Policy 1.3 in the guide table (software licensed per repository, bac-software Apache-2.0). §5 and `LICENSE.md`: the checklists and templates named under CC BY-SA 4.0, the marks in the templates excluded. |
-| 1.5.0 | 2026-11-26 | `assets/`: the stacked logo and its badge (2026-11-19), the stacked logo with tagline and the tagline badges for both lockups, written by `bac-brand-assets` 0.4.0 and 0.5.1. Identity Guide 1.6 and 1.7 (§8). |
 | 1.4.2 | 2026-10-30 | Identity Guide 1.5: the gallery symbol in §10. This README restored after the 1.4.1 merge carried the 1.3.0 version back. |
 | 1.4.1 | 2026-10-30 | Project & Tooling Guide 0.17: bac-ops on GitHub. |
 | 1.4.0 | 2026-10-30 | `templates/`: the slides template at v1r2 (Mission surfaces, the nebula, timeline and quote reworked). `exports/`: the seven guides rebuilt by `bac-design-export` 0.1.0 as BAC documents (A4, Nunito Sans and IBM Plex Mono embedded), replacing the pandoc → docx → LibreOffice exports. Identity Guide 1.4 (§7.2 slides v1r2, §7.3 documents, the tagline as "Space for everyone."). Project & Tooling Guide: sixteen code blocks left as Google Docs markers fenced as Markdown. |

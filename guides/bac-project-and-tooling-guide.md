@@ -1,6 +1,6 @@
 # BAC Project & Tooling Guide
 
-**Build a CubeSat – project, software and tooling standard.** Version 0.20, 2026-11-11
+**Build a CubeSat – project, software and tooling standard.** Version 0.21, 2026-11-28
 
 This document defines engineering, software, repository, data, and implementation conventions used across the BAC project. It is the primary reference for LLMs and human contributors when creating or updating project tooling and technical workflows. The goal is consistency, not uniformity – each tool context has its own implementation constraints, but project conventions remain predictable and maintainable.
 
@@ -308,6 +308,12 @@ Every board and part in a README index, a release table or a docs page carries o
 
 bac-hardware and bac-structure use the same labels. A status the table does not cover is a reason to change the table here, not to invent a label in a README.
 
+`RELEASED` is set when the revision is tested, or when its copper is identical to a tested revision and the release says so. An item that gives way to another names it in a "Superseded by" line; the item that takes over names its predecessor in a "Successor" line.
+
+A repository's tool table uses the same labels (decided 2026-11-28): `RELEASED` for a tool with a directory, tests and a version, `DEVELOPMENT` for one that is being built or planned and has no version yet. bac-utils does so since 0.28.0.
+
+bac-convention-check checks every status it finds – the cells under a Status table header and a Status line – against the seven labels (rule T2).
+
 ### 2.12 Contributions and Conduct
 
 BAC asks for no contributor license agreement (decided 2026-11-11). Contributors sign off every commit under the Developer Certificate of Origin 1.1 (https://developercertificate.org/) with `git commit -s`, keep the copyright in their work, and license it under the license that Section 2.1 sets for the part they change – inbound equals outbound. Nothing is relicensed and nothing else is signed.
@@ -508,7 +514,7 @@ LLM_API_KEY=
 
 ### 3.9 --help Output
 
-- Fits on one screen: 24 lines at 80 columns for the root help and for a subcommand with few options. A subcommand whose options are the tool's whole vocabulary may use up to 48 lines, with the examples still at the end and every option's help under about 45 characters so it stays on one line.
+- At most 48 lines at 80 columns for every help, root or subcommand (decided 2026-11-05; the root was held to 24 until then), with the examples at the end and every option's help under about 45 characters so it stays on one line.
 
 - One-sentence description of what the tool does.
 
@@ -516,7 +522,7 @@ LLM_API_KEY=
 
 - Two or three realistic usage examples at the end.
 
-- Count the lines on Python 3.11: 3.13 prints -o, --out-dir DIR where 3.11 and 3.12 print the metavar twice and wrap the help onto a second line. bac_common.testing.assert_standard_flags checks the root help; a subcommand test that counts lines uses 48.
+- Count the lines on Python 3.11: 3.13 prints -o, --out-dir DIR where 3.11 and 3.12 print the metavar twice and wrap the help onto a second line. bac_common.testing.assert_standard_flags checks the root help against HELP_MAX_LINES, which is 48; a subcommand test that counts lines uses the same constant.
 
 - Typer tools put the examples into the app's epilog with a \b line in front so Click keeps the line breaks; a subcommand's summary is cut at about 60 characters in the root help.
 
@@ -695,7 +701,7 @@ code, pre, kbd {
 
 Both families load from Google Fonts, so no self-hosting is needed. If a font fails to load it falls back to system-ui, a geometric sans, via the stacks above. Never fall back to a serif. Marimo has its own light and dark toggle; this CSS layers on top of it rather than replacing it.
 
-Headings and callout titles in the marimo tools are title case, with articles, conjunctions and prepositions lowercase: "Cells Do Not Fit the Module", "Day in the Life", "Headline Numbers". This is the BAC rule everywhere (Section 6); the marimo tools adopted it first, on 2026-09-10.
+Headings and callout titles in the marimo tools are Title Case, with articles, conjunctions and short prepositions lowercase: "Cells Do Not Fit the Module", "Day in the Life", "Headline Numbers". This is the BAC rule everywhere (Section 6); the marimo tools adopted it first, on 2026-09-10.
 
 Titles are matter-of-fact and name what the section holds: "Power Budget Breakdown", not "Where the Watts Go".
 
@@ -718,6 +724,10 @@ Notebook copy uses American spelling – "gray", "behavior", "color", "modeled" 
 
 Set label= on every element. Do not scatter mo.ui elements across unrelated cells; the control panel is the only place inputs live.
 
+Labels are Title Case, as everywhere (Section 6): control labels, stat labels, chart, axis and tooltip titles, callout titles, accordion and tab names and download buttons – "Orbit Altitude (km)", "Custom Antenna Is Circular", "Download Report (.md)". A unit or a file extension in parentheses stays as it is. The one-line help under a group and all prose are sentence case. The values inside a dropdown or a radio group are data, not labels, and keep their form, and so do the series names in a legend. A setting that a report repeats carries the label it has in the panel.
+
+The Identity Guide §2 sets button labels in UPPERCASE mono on web surfaces. marimo's buttons cannot be restyled that way reliably, so a button in a notebook is Title Case like every other label.
+
 Panel layout defaults to two columns, mo.hstack(\[left, right\], justify="start", gap=2, wrap=True, widths="equal"), with rarely-touched groups in mo.accordion and one short help line per group. Three columns collide and should not be attempted. A tool whose controls genuinely need another arrangement may deviate, but the two-column default is what the family uses and what a reader expects.
 
 mo.ui.slider must always be created with show_value=True. The default is False, and a slider with no visible value next to the handle is unreadable – the user can see roughly where it sits but not what it is set to. Add include_input=True where typed entry, rather than only dragging, helps precision.
@@ -730,7 +740,7 @@ A mo.ui element's value cannot be read in the cell that defines it. Marimo's rea
 
 Where two elements stay editable after a preset sets them – a camera preset that fills in sensor and lens – the dependent cell compares the preset dropdown's current value with what the loaded profile said, which distinguishes "as loaded" from "changed since loading". When the two agree the profile's explicit choices win; once the user has moved the preset, the preset wins.
 
-The sidebar pattern is one mo.ui.switch("Controls in a sidebar") rendered in the flow, the sidebar in its own cell, and the in-flow panel replaced by a one-line note while the sidebar is on. All three tools do it identically.
+The sidebar pattern is one mo.ui.switch("Controls in a Sidebar") rendered in the flow, the sidebar in its own cell, and the in-flow panel replaced by a one-line note while the sidebar is on. All three tools do it identically.
 
 Known limitation: mo.ui.number renders thousands with a comma, for example 12,059, not the Swiss apostrophe required by Section 2.6. There is no supported override for the widget's own display; note the discrepancy rather than trying to reformat it.
 
@@ -818,8 +828,8 @@ Export conventions:
 
 | **Artifact** | **Label**                | **File name**                           |
 |--------------|--------------------------|-----------------------------------------|
-| Report       | Download report (.md)    | bac-\<tool\>-\<qualifier\>-\<date\>.md  |
-| Profile      | Download profile (.toml) | bac-\<tool\>-profile-\<date\>.toml      |
+| Report       | Download Report (.md)    | bac-\<tool\>-\<qualifier\>-\<date\>.md  |
+| Profile      | Download Profile (.toml) | bac-\<tool\>-profile-\<date\>.toml      |
 | Table        | Download … (.csv)        | bac-\<tool\>-\<qualifier\>-\<date\>.csv |
 
 These are Section 2.7's {project}-{descriptor}-{YYYY-MM-DD} with the version inside the file rather than in the name.
@@ -965,7 +975,11 @@ Values are right-aligned by Blender's default prop() rendering. Do not override 
 
 - Headings, titles and labels are Title Case everywhere – guides, READMEs, templates, the docs site, tool and notebook UI – with articles, conjunctions and short prepositions lowercase (decided 2026-10-24). UPPERCASE mono micro-labels (Identity Guide §2) and status labels (Section 2.11) are unaffected.
 
-- Spelling is American everywhere: color, gray, behavior, license, center, program, labeled.
+- Short means up to three letters: a, an, the, and, but, or, nor, for, of, to, at, by, in, on, per, via and vs are lowercase, "With", "From", "Into" and "Without" take a capital. A short word takes a capital too when it opens or closes the heading or follows a dash or a colon: "Quick Reference – The Non-Negotiables". A word that is part of a verb keeps its capital: "Log In", "Set Up". A command, a file name or a key in a heading is set as inline code and keeps its form; units, mixed-case names (bacBus, kHz, openEMS) and names that start with bac- are left alone. bac-convention-check holds the rule as code (title_case, rule T1) and prints the corrected heading.
+
+- A file that a tool generates and a --check compares – SVG, PNG, WebP, PDF – is produced by running the tool on the maintainer's machine and committed from there (decided 2026-11-26). An image handed over from an LLM session's workspace can pick up a provenance manifest on the way and then no longer matches byte for byte.
+
+- Spelling is American everywhere: color, gray, behavior, license, center, program, labeled. That includes names – functions, variables, keyword arguments, TOML keys; when a key that files outside the code carry is respelled, the old spelling is read for one more release, with a note. Third-party names keep theirs (Blender's CANCELLED). bac-convention-check rule S2 finds British spellings in prose and in names.
 
 - Use the punctuation and voice rules from the BAC Identity Guide for prose. No emoji, also not for status; use the labels in Section 2.11.
 
@@ -1007,6 +1021,7 @@ Values are right-aligned by Blender's default prop() rendering. Do not override 
 
 | **Version** | **Date** | **Change** |
 |------------|-------------|-----------------------------------------------------------------|
+| 0.21        | 2026-11-28 | The guides alignment of bac-utils (step 2g, repository 0.28.0) written down. Section 2.11: `RELEASED` needs a tested revision or copper identical to one; "Superseded by" and "Successor" lines; tool tables use the labels; rule T2. Section 3.9: 48 lines for every help. Section 4.3, 4.4, 4.7: the label rule for notebooks with its examples in Title Case, the note on marimo buttons. Section 6: what a short preposition is and where a short word still takes a capital; American spelling includes names, with the old key read for one more release; the rule for generated files a --check compares. |
 | 0.20        | 2026-11-11 | New Section 2.12: no CLA; commits signed off under the DCO 1.1, contributors keep their copyright, inbound equals outbound (decided 2026-11-11); every repository carries CODE_OF_CONDUCT.md, CONTRIBUTING.md with a DCO section, and the DCO check workflow. Section 2.1: contributions come in under the repository's license. Introduction and Section 6: the BAC Code of Conduct 1.0 among the guides. Section 7: item 16. |
 | 0.19        | 2026-11-03 | Section 2.1: bac-software files carry the SPDX line only; the copyright statement is set once in REUSE.toml (decided 2026-11-03); reuse lint runs as a pre-commit hook. |
 | 0.18        | 2026-11-01 | Section 2.1: software licensed per repository (decided 2026-11-01, bac-software #194) – bac-software Apache-2.0, BAC Ground AGPL-3.0, bac-utils and standalone tools MIT; the license-follows-the-repository rule; files derived from Zephyr or F Prime keep their upstream license and notices; two-line file headers, REUSE and reuse lint in CI for bac-software; the copyright line moves from bac-software's LICENSE to its README and file headers; no NOTICE file; the pyproject.toml license field per repository. Section 3.10: the license field follows Section 2.1. Section 7: item 1 follows. |

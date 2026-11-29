@@ -1,6 +1,6 @@
 # BAC Guide Rules – Condensed Checklist for Reviewing Utils
 
-- Source: BAC Project & Tooling Guide v0.20 (2026-11-11), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.4 (2026-10-30), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.0 (2026-11-11).
+- Source: BAC Project & Tooling Guide v0.21 (2026-11-28), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.4 (2026-10-30), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.0 (2026-11-11).
 
 ## Project-Wide
 
@@ -19,7 +19,7 @@
 
 - Typography: Gedankenstrich (–) only, never em dash (—). Straight apostrophes. ' thousands separator for CHF and metric, comma for USD. × not x. Decimal point. Headings numbered 1., 1.1 – no trailing period on subsections.
 
-- Headings, titles and labels are Title Case everywhere (lowercase articles, conjunctions, short prepositions). American spelling everywhere: color, gray, behavior, license.
+- Headings, titles and labels are Title Case everywhere: articles, conjunctions and prepositions of up to three letters lowercase, unless they open or close the heading or follow a dash or a colon; "With" and "From" take a capital; a command or file name in a heading is inline code. American spelling everywhere, names included: color, gray, behavior, license. bac-convention-check rules S2, T1 and T2 check spelling, headings and status labels.
 
 - The thousands separator is display only. CSV, JSON and TOML carry plain unformatted numbers.
 
@@ -61,7 +61,7 @@
 
 - Errors: stderr, raise BacError or a subclass (UsageError exit 2, ConfigError, ExternalToolError) and let bac_common.cli.run print it, no tracebacks unless --debug, exit 0/1/2. Rich rendering: \[#E94538\]ERROR\[/\] Short description. plus an indented suggestion.
 
-- --help is 24 lines or fewer at 80 columns (48 for a subcommand whose options are the tool's vocabulary), counted on Python 3.11; one-sentence description, defaults noted, 2 or 3 examples; Typer examples in the epilog behind a \b line.
+- --help is 48 lines or fewer at 80 columns, root and subcommands alike, counted on Python 3.11; one-sentence description, defaults noted, 2 or 3 examples; Typer examples in the epilog behind a \b line.
 
 - Reference implementation: bac-common in bac-utils (make_parser/run_typer, run, ui, config, testing), lib/bac-common/tests/demo_tool.py as the shape of a tool.
 
@@ -95,7 +95,7 @@
 
 - Style cell is the canonical shared text, written by bac-design-tokens (never edited by hand; notebook-specific rules go after its last line): light-dark() rather than a prefers-color-scheme media query, --heading-font set or headings fall back to Lora, --bg light-dark(#F9F9F9, \#1F1E1D), --text light-dark(#3F3F3F, \#E5E5E5), --text-muted light-dark(#6D6D6D, \#A9A8A6), Nunito Sans for headings (500) and body, IBM Plex Mono for code only, 10px callouts, no .vega-embed rule (charts render on canvas in a shadow root).
 
-- Headings and callout titles are Title Case with lowercase articles, conjunctions and prepositions, as everywhere. Notebook copy uses American spelling.
+- Headings, callout titles and labels are Title Case, as everywhere: controls, stats, chart and axis titles, accordions, downloads ("Orbit Altitude (km)"); a unit or file extension in parentheses stays as it is; help lines and prose are sentence case; dropdown values are data. Notebook copy uses American spelling.
 
 - UI elements: show_value=True on every slider, plus include_input=True where typed entry helps; numeric controls built through clamping N()/S() helpers, since an out-of-range value takes the panel cell down; data_editor values validated (finite numbers, tolerant \_flag() for checkboxes, duplicate names skipped and reported); a control's value is unreadable in its defining cell; preset-versus-profile resolved by comparing the preset's current value with what the profile said; sidebar switch pattern; two-column panel default with accordions for rarely-touched groups; mo.ui.number shows a comma separator and cannot be overridden.
 
@@ -105,7 +105,7 @@
 
 - Output: six gray mo.stat(bordered=True) cards under "Headline Numbers", no direction= coloring – the callouts do the judging. Callout kinds: warn model limit or failed check, danger hard impossibility, info note, success the single all-clear. Cross-tool callouts named "X Against Y", shown only when the sibling's results table is present.
 
-- Exports: labels "Download report (.md)", "Download profile (.toml)", "Download … (.csv)"; names bac-\<tool\>-\<qualifier\>-\<date\>.\<ext\>; report header Generated YYYY-MM-DD HH:MM UTC (Unix N) with BAC \<Tool\> \<version\>, bac.page/\<slug\>. Profile: \<name\>.; CSV never runs through fmt_int.
+- Exports: labels "Download Report (.md)", "Download Profile (.toml)", "Download … (.csv)"; names bac-\<tool\>-\<qualifier\>-\<date\>.\<ext\>; report header Generated YYYY-MM-DD HH:MM UTC (Unix N) with BAC \<Tool\> \<version\>, bac.page/\<slug\>. Profile: \<name\>.; CSV never runs through fmt_int.
 
 - Assumptions text: bold-lead paragraphs, one per model area, a Limitations paragraph, one closing line; glossary deep links on first use to https://cubesat-resources.space/references/glossary/#slug; no bullet lists.
 
@@ -165,6 +165,6 @@
 
 - Destructive or long-running operators need a confirm dialog or a visible before/after indicator; long-running ones are modal timers (PASS_THROUGH, cancel(), settings in a scene property group), invoked with "INVOKE_DEFAULT".
 
-## Shell Scripts (not explicitly covered – apply the spirit)
+## Shell Scripts (Not Explicitly Covered – Apply the Spirit)
 
 - Same flags where meaningful (-v/--version, --dry-run, -h), fail loudly (set -euo pipefail), errors to stderr, exit codes 0/1/2, no emojis, Gedankenstrich, version history in the header or README.
