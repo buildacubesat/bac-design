@@ -1,6 +1,6 @@
 # BAC Hardware Release Checklist
 
-The steps for releasing one or more boards from a bac-hardware feature branch. Conventions: Project & Tooling Guide §2.1 (licensing), §2.2 (versioning and merging), §2.11 (status labels). Git is this checklist's history.
+The steps for releasing one or more boards from a bac-hardware feature branch. Conventions: Project & Tooling Guide §2.1 (licensing), §2.2 (versioning and merging), §2.11 (status labels), §2.12 (sign-off). Git is this checklist's history.
 
 **Preparation**
 
@@ -26,24 +26,40 @@ The steps for releasing one or more boards from a bac-hardware feature branch. C
 
 **Artifacts & Documentation** *(repeat for each board)*
 
-4. Run artifact generation
-   ```
-   bac-kicad-generate-artifacts [projectfolder] --ibom
-   ```
+4. Check the design, then run artifact generation
+   - In KiCad: Update PCB from Schematic leaves nothing to change, ERC and DRC are clean, the title block carries the revision and date of this release. Save.
+   - The same checks from the command line. Schematic parity lists where board and schematic disagree – footprints, their links to the symbols, attributes such as DNP. Left in, they become centroid lines the BOM lacks and BOM lines without a part number.
+     ```
+     kicad-cli sch erc --severity-error --exit-code-violations -o /tmp/erc.rpt [project].kicad_sch
+     kicad-cli pcb drc --schematic-parity --severity-error --severity-warning -o /tmp/drc.rpt [project].kicad_pcb
+     ```
+     *ERC exits with 5 on an error. `/tmp/drc.rpt` shows no errors and no schematic parity findings; other warnings are judged as in KiCad.*
+   - Generate. On a board with the thin BOM scheme, add `--freeze dev`: it writes the frozen dev project next to the project folder; zip it for the release.
+     ```
+     bac-kicad-generate-artifacts [projectfolder] --ibom
+     ```
 5. Check all output files on the Desktop
+   - The centroid file lists the same parts as the BOM (nothing that is DNP, nothing missing)
+   - `…-bom-issues.csv` is empty, or every line in it is understood
+   - Every BOM line has a part number; footprints that take several parts carry the right quantity
 6. If needed: manually make pinout graphic
 7. If BOM: make manual corrections and notes, upload to DigiKey for a public list, add tags like `[tag]` or e.g. `devkit-v1` if part of an assembly – copy the public list URL for use in step 10 and the release
 8. Make or update README from template (bac-docs `templates/`)
    - Add DigiKey public list URL as sourcing instructions link
-9. Update repo README: board index, version and status label (`TESTING` for a pre-release, `RELEASED` once final)
+   - Open problems of this revision go under Known Limitations; test reports and to-do lists do not go into the README
+9. Update repo README: board index, version and status label (`TESTING` until this revision is tested, then `RELEASED`; see step 19)
 10. Make or update release summary from template (bac-docs `templates/`)
+    - Save it as `releases/[vVrR].md` in the board folder. This file is the only copy: the Codeberg release takes its text from it and docs.buildacubesat.space pulls it in
+    - Links are full URLs, never relative: the text is shown outside the repository
     - Add DigiKey public list URL as sourcing instructions link
+    - Open an issue for every To-Do item and every open test, and a tracking issue for the next revision; link them in the summary ("Tracked in #…") and put them into the milestone they belong to
+    - Make the PCBWay fabrication and assembly instructions from their templates, as `.md`
 11. Make or update bac-page URL:
     ```
     bac-page [docs-url] "[tag]"
     ```
     *(use `--edit` flag to regenerate QR code)*
-12. Make or update the docs entry on docs.buildacubesat.space *(once the site is live)*
+12. docs.buildacubesat.space needs no edit: the Hardware Index follows the board index of the repo README (step 9) and the release summary follows the file of step 10. The site rebuilds every night; to see it sooner, start the docs workflow in bac-docs by hand after step 18
 
 ---
 
@@ -53,17 +69,29 @@ The steps for releasing one or more boards from a bac-hardware feature branch. C
     ```
     git status
     ```
-14. Make release commit
+14. Make release commit, signed off
     - Update revision history in README
+    - `releases/[vVrR].md` is part of this commit
     - Commit message: `[tag]`
+    ```
+    git commit -s -m "[tag]"
+    ```
 15. Make signed tag
     ```
     git tag -s [tag] -m "Release [display]"
     ```
-16. Verify the tag signature
+16. Verify the tag signature, and that no design file changed after the tag
     ```
     git tag -v [tag]
+    git diff --stat [tag] -- [boardfolder]
     ```
+    *The diff prints nothing. If a design file changed after the tag, commit the change and move the tag before the Codeberg release exists:*
+    ```
+    git tag -d [tag]
+    git push origin --delete refs/tags/[tag]
+    git tag -s [tag] -m "Release [display]"
+    ```
+    *The second line is only needed for a tag that was already pushed. Other machines drop the old tag with step 3.*
 17. Repeat steps 4–16 for all remaining boards in the branch
 
 18. Push commits and tags
@@ -77,27 +105,37 @@ The steps for releasing one or more boards from a bac-hardware feature branch. C
 **Codeberg Releases** *(repeat for each board)*
 
 19. Create Codeberg release from tag
+    - Run the diff of step 16 once more: it still prints nothing
     - Title: `[display]`
-    - Upload artifacts from Desktop (gerbers ZIP, schematic PDF, BOM CSV, BOM HTML, position file `.pos`, STEP, render WebP)
+    - Upload artifacts from Desktop: the ZIP (Gerbers, drill, centroid), schematic PDF, dev BOM CSV, BOM HTML, render WebP, the pinout WebP if there is one, panel files if the board is panelized, the frozen dev project as a ZIP
     - Upload the PCBWay fabrication and assembly instructions (`.md`)
-    - Paste release summary
+    - Attach the STEP model like the other files, also the large ones (about 16 MB for the 6-layer boards). Release files are not kept on external storage: such a link breaks when the other place changes
+    - Attach only what this list names – Codeberg's storage is shared with every other project there
+    - Release notes: the text of `releases/[vVrR].md`, unchanged. A later correction goes into the file first and from there into the release
     - Add DigiKey public list URL as sourcing instructions link
-    - Tick **pre-release** if releasing for testing before merge
+    - Tick **pre-release** for a revision that is not tested yet. The board keeps `TESTING` and its pre-release until this revision is tested – also when it ships, for example with a dev kit. Once it is tested, or its copper is identical to a tested revision and the release says so, untick pre-release and set `RELEASED` in the summary, the board README and the repo README (§2.11)
 
-    *If pre-release: test, push fixes to feature branch, retag (e.g. `rc2`) and update release as needed. Once finalized, create the proper release tag and uncheck pre-release before proceeding.*
+    *A fix found before the merge that still belongs to this revision: push it to the feature branch, move the tag (step 16) and update the release. Anything later goes into the next revision.*
 
-20. Open the release page and verify tag, artifacts, and release notes look correct
+20. Open the release page and verify tag, artifacts, and release notes look correct; the links in the notes work
+
+21. Relabel the previous release of this board
+    - In `releases/[previous].md`, and from there in its release notes: the status becomes `DEPRECATED` (works, but superseded) or `DO NOT USE` (known defect), and a "Superseded by" line points at the new release. A different board that takes over is named in a "Successor" line (release summary template)
+    - A release from before the summary files is edited on Codeberg only
+    - The repo README lists the new revision only (step 9)
+
+22. Close the issues this release resolves and the tracking issue of this revision; move what is left open to the next revision's tracking issue and milestone
 
 ---
 
 **Merge**
 
-21. Switch to main and pull
+23. Switch to main and pull
     ```
     git switch main
     git pull
     ```
-22. Merge feature branch with a descriptive commit
+24. Merge feature branch with a descriptive commit
     ```
     git merge --no-ff <branch> -m "merge: <branch description> into main
 
@@ -105,13 +143,13 @@ The steps for releasing one or more boards from a bac-hardware feature branch. C
     - Board Name vVrR
     ..."
     ```
-23. Push
+25. Push
     ```
     git push
     ```
     *Tags travel with their commits – all releases now point to commits reachable from `main`. Never squash and never rebase a tagged branch: either leaves the tags off `main`.*
 
-24. Delete the feature branch
+26. Delete the feature branch
     ```
     git branch -d <branch>
     git push origin --delete <branch>
@@ -121,8 +159,8 @@ The steps for releasing one or more boards from a bac-hardware feature branch. C
 
 **Promotion**
 
-25. Announce and promote the release:
+27. Announce and promote the release:
     - Post in Discord (release summary + Codeberg release link)
     - YouTube post or short
     - *(Future)* Update store page
-    - Update the docs entry if not done in step 12 *(once the site is live)*
+    - Check the board on docs.buildacubesat.space after the next build
