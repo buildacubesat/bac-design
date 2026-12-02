@@ -1,6 +1,6 @@
 # BAC Project & Tooling Guide
 
-**Build a CubeSat – project, software and tooling standard.** Version 0.21, 2026-11-28
+**Build a CubeSat – project, software and tooling standard.** Version 0.22, 2026-12-02
 
 This document defines engineering, software, repository, data, and implementation conventions used across the BAC project. It is the primary reference for LLMs and human contributors when creating or updating project tooling and technical workflows. The goal is consistency, not uniformity – each tool context has its own implementation constraints, but project conventions remain predictable and maintainable.
 
@@ -308,7 +308,7 @@ Every board and part in a README index, a release table or a docs page carries o
 
 bac-hardware and bac-structure use the same labels. A status the table does not cover is a reason to change the table here, not to invent a label in a README.
 
-`RELEASED` is set when the revision is tested, or when its copper is identical to a tested revision and the release says so. An item that gives way to another names it in a "Superseded by" line; the item that takes over names its predecessor in a "Successor" line.
+`RELEASED` is set when the revision is tested, or when its copper is identical to a tested revision and the release says so. The item that gives way carries the pointer: a "Superseded by" line names the newer revision of the same item, a "Successor" line names a different board or part that takes its place (bac-hardware's release summary template).
 
 A repository's tool table uses the same labels (decided 2026-11-28): `RELEASED` for a tool with a directory, tests and a version, `DEVELOPMENT` for one that is being built or planned and has no version yet. bac-utils does so since 0.28.0.
 
@@ -326,7 +326,11 @@ Every BAC repository carries three files, and a new repository starts with them:
 | `CONTRIBUTING.md`    | The repository's workflow and a Developer Certificate of Origin section: what sign-off means, `git commit -s`, the repository's license, how to sign off a pushed branch |
 | The DCO check        | `.github/workflows/dco.yml` on GitHub, `.forgejo/workflows/dco.yaml` on Codeberg                              |
 
-The DCO check runs on every pull request and fails on a commit without a `Signed-off-by` line whose address matches the commit's author; merge commits and bot commits are skipped. It is one workflow with one inline script on both forges – no third-party app. The two copies differ in the runner – `ubuntu-latest` on GitHub, Codeberg's hosted `codeberg-tiny` on Codeberg, so it doesn't depend on the self-hosted runner, which serves bac-software only – and in the job token: on GitHub the fetch uses it, so the check also works in private repositories such as bac-ground, while the public Codeberg repositories fetch without it. It fetches commit objects only, without trees or blobs, so it stays within `codeberg-tiny`'s limits whatever the repository's size. Codeberg disables Actions per repository by default; enable them under Settings → Units. Make the check required where the forge's branch protection allows.
+Both files link the code as https://bac.page/conduct, so a new repository starts with the short link; only bac-design, which holds the code, links `guides/bac-code-of-conduct.md` directly.
+
+The DCO check runs on every pull request and fails on a commit without a `Signed-off-by` line whose address matches the commit's author; merge commits and bot commits are skipped. It is one workflow with one inline script on both forges – no third-party app. The two copies differ in the runner – `ubuntu-latest` on GitHub, Codeberg's hosted `codeberg-tiny` on Codeberg, so it doesn't depend on the self-hosted runner, which serves bac-software only – and in the job token: on GitHub the fetch uses it, so the check also works in private repositories such as bac-ground, while the public Codeberg repositories fetch without it. It fetches commit objects only, without trees or blobs, so it stays within `codeberg-tiny`'s limits whatever the repository's size. Codeberg disables Actions per repository by default; enable them under Settings → Units. bac-ground has a variant of its own that reads the commits through the GitHub API instead of fetching them (bac-ground #384); either way is fine.
+
+The check is required on `main` (since 2026-11-13). On the Codeberg repositories, branch protection names `DCO*` as a required status check and applies to admins too; pushing stays allowed. On bac-design and bac-utils, a ruleset requires the `sign-off` check with the repository admins on its bypass list, so git reports a bypassed rule on a direct push – that is expected. On bac-ground, whether the check is required is the repository owner's call. The check only sees pull requests, so a commit pushed directly carries its sign-off all the same.
 
 ## 3. Command-Line Applications
 
@@ -1015,12 +1019,13 @@ Values are right-aligned by Blender's default prop() rendering. Do not override 
 
 15. Title Case headings, American spelling, no emoji; status is one of the labels in Section 2.11.
 
-16. No CLA: every commit is signed off under the DCO (git commit -s), contributions keep their author's copyright and come in under the repository's license; every repository carries CODE_OF_CONDUCT.md, CONTRIBUTING.md and the DCO check.
+16. No CLA: every commit is signed off under the DCO (git commit -s), direct pushes included; contributions keep their author's copyright and come in under the repository's license; every repository carries CODE_OF_CONDUCT.md and CONTRIBUTING.md, linking the code as https://bac.page/conduct, and the DCO check, required on main.
 
 ## 8. Version History
 
 | **Version** | **Date** | **Change** |
 |------------|-------------|-----------------------------------------------------------------|
+| 0.22        | 2026-12-02 | Section 2.11: the "Superseded by" and "Successor" lines corrected – both sit on the item that gives way; "Superseded by" names the newer revision of the same item, "Successor" a different board or part. Section 2.12: `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md` link the code as https://bac.page/conduct; bac-ground's variant of the DCO check (GitHub API); how the check is required – `DCO*` in the branch protection of the Codeberg repositories, enforced for admins, `sign-off` through a ruleset with an admin bypass on bac-design and bac-utils; direct pushes carry the sign-off too. Section 7: item 16 follows. |
 | 0.21        | 2026-11-28 | The guides alignment of bac-utils (step 2g, repository 0.28.0) written down. Section 2.11: `RELEASED` needs a tested revision or copper identical to one; "Superseded by" and "Successor" lines; tool tables use the labels; rule T2. Section 3.9: 48 lines for every help. Section 4.3, 4.4, 4.7: the label rule for notebooks with its examples in Title Case, the note on marimo buttons. Section 6: what a short preposition is and where a short word still takes a capital; American spelling includes names, with the old key read for one more release; the rule for generated files a --check compares. |
 | 0.20        | 2026-11-11 | New Section 2.12: no CLA; commits signed off under the DCO 1.1, contributors keep their copyright, inbound equals outbound (decided 2026-11-11); every repository carries CODE_OF_CONDUCT.md, CONTRIBUTING.md with a DCO section, and the DCO check workflow. Section 2.1: contributions come in under the repository's license. Introduction and Section 6: the BAC Code of Conduct 1.0 among the guides. Section 7: item 16. |
 | 0.19        | 2026-11-03 | Section 2.1: bac-software files carry the SPDX line only; the copyright statement is set once in REUSE.toml (decided 2026-11-03); reuse lint runs as a pre-commit hook. |
