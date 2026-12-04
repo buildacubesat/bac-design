@@ -1,12 +1,12 @@
 # BAC Guide Rules – Condensed Checklist for Reviewing Utils
 
-- Source: BAC Project & Tooling Guide v0.21 (2026-11-28), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.4 (2026-10-30), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.0 (2026-11-11).
+- Source: BAC Project & Tooling Guide v0.22 (2026-12-02), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.7 (2026-11-26), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.1 (2026-11-12).
 
 ## Project-Wide
 
 - License follows the repository: bac-software Apache-2.0 (SPDX line in every file, copyright in REUSE.toml, reuse lint in pre-commit); BAC Ground AGPL-3.0; bac-utils and standalone tools MIT, pyproject.toml has license = { text = "MIT" }. Hardware CERN OHL-S 2.0, mechanical parts and bac-structure included. Docs CC BY-SA 4.0, except READMEs and instructions that belong to a design, which follow its repository. Copyright line: Copyright (c) \<years\> nihil.space GmbH and Build a CubeSat contributors on the open Codeberg repositories; the GitHub repositories keep their nihil.space GmbH line; bac-ops (private) is all rights reserved.
 
-- Contributions (Section 2.12): no CLA; commits signed off under the DCO (git commit -s), inbound equals outbound. The repository carries CODE_OF_CONDUCT.md (pointer to the BAC Code of Conduct, conduct@buildacubesat.space), CONTRIBUTING.md with a DCO section, and the DCO check (.github/workflows/dco.yml or .forgejo/workflows/dco.yaml).
+- Contributions (Section 2.12): no CLA; commits signed off under the DCO (git commit -s), direct pushes included; inbound equals outbound. The repository carries CODE_OF_CONDUCT.md (pointer to the BAC Code of Conduct at https://bac.page/conduct, conduct@buildacubesat.space), CONTRIBUTING.md with a DCO section, and the DCO check (.github/workflows/dco.yml or .forgejo/workflows/dco.yaml), required on main: sign-off ruleset with an admin bypass on GitHub, DCO* branch protection on Codeberg.
 
 - Legal entity: nihil.space GmbH only; never the LLC.
 - Brand marks (name, BAC, cube mark, wordmark, lockup) are not openly licensed: BAC Trademark Policy. A repository that ships logo artwork says so in its README's license section.
