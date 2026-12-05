@@ -8,7 +8,7 @@ Build a CubeSat – the design guides: the normative text for the BAC identity, 
 | :-- | :-- | :-- |
 | [BAC Identity Guide](guides/bac-identity-guide.md) | 1.8 | Brand, voice, typography, color, form, imagery, the Ops and Mission modes |
 | [BAC Interface Design Guide](guides/bac-interface-design-guide.md) | 1.1 | Interaction, the five-state system, accessibility, components, data visualization, the terminal profile, physical indicators |
-| [BAC Project & Tooling Guide](guides/bac-project-and-tooling-guide.md) | 0.22 | Licensing, contributions and sign-off, versioning, repositories, data formats, status labels, CLI and marimo implementation, documentation process |
+| [BAC Project & Tooling Guide](guides/bac-project-and-tooling-guide.md) | 0.23 | Licensing, contributions and sign-off, versioning, repositories, data formats, status labels, CLI and marimo implementation, documentation process |
 | [BAC Project & Tooling Guide – condensed](guides/bac-project-and-tooling-guide-condensed.md) | follows the three above | The checklist used when reviewing tools |
 | [BAC Trademark Policy](guides/bac-trademark-policy.md) | 1.3 | How others may use the Build a CubeSat and Rocinante names and marks |
 | [BAC Code of Conduct](guides/bac-code-of-conduct.md) | 1.1 | How people treat each other in every BAC repository, on Discord and at events; how to report a problem |
@@ -49,6 +49,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md): changes land on a feature branch, and 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.7.1 | 2026-12-05 | Project & Tooling Guide 0.23 in the guide table: §2.11 describes the "Successor" line as the release summary template does and names where the template lives (GD-9); the condensed checklist follows and names Identity Guide 1.8. Hardware release checklist: the board folder added as a whole, the hand-written PCBWay files in the upload step, the follow-up commit with the commit hash, the merge in the main worktree and the branch deletion after the tag check (from the LR2021 v1r1 release). |
 | 1.7.0 | 2026-12-05 | Identity Guide 1.8: the material palette for 3D models and renders (§4.6), with the Identity Guide export rebuilt. |
 | 1.6.2 | 2026-12-02 | Project & Tooling Guide 0.22 in the guide table: the "Superseded by" and "Successor" lines corrected, the conduct link https://bac.page/conduct, bac-ground's variant of the DCO check and how the check is required on each forge; the condensed checklist follows and names the current Identity Guide and Code of Conduct. |
 | 1.6.1 | 2026-11-28 | Project & Tooling Guide 0.21 in the guide table: the guides alignment of bac-utils written down (status labels for tools and the `RELEASED` rule, 48 lines for every help, the label rule for notebooks, what a short preposition is, American spelling in names, generated files a `--check` compares); the condensed checklist follows. The assets row of 2026-11-26 moves to the top as 1.6.0: it carried 1.5.0, a number the row of 2026-11-11 already has, and sat below 1.4.3. |
