@@ -1,6 +1,6 @@
 # BAC Identity Guide
 
-**Build a CubeSat – Brand, visual & communication standard** Version 1.7, 2026-11-26
+**Build a CubeSat – Brand, visual & communication standard** Version 1.8, 2026-12-05
 
 > **Space for everyone.** This guide is the authoritative source for the Build a CubeSat (BAC) identity: brand usage, voice and tone, typography, color, form, imagery, graphic language, and the Ops/Mission communication modes. It is written so a human or an LLM can reproduce BAC's identity without a visual reference.
 >
@@ -237,6 +237,49 @@ In the base and **Ops** system, **BAC Yellow** is the light-mode primary accent 
 In **Mission** collateral, **Plasma Rose** carries decorative emphasis: draft labels (a PRELIMINARY pill), ornamental bars and dividers, other non-semantic highlights. On the dark hero it uses --mission-rose-on-dark (\#DE5C8C); on paper, --mission-rose-ink for text and the fill for marks. Teal and violet carry diagrams, viewport light and charts.
 
 Semantic warnings always use BAC Yellow, never rose. **Disclaimers** on Mission paper sit in a neutral outline (--border-strong, \#D0D0D0); the text carries the message and the ! glyph marks it. A warning a *tool* raises is always BAC Yellow.
+
+### 4.6 Material Palette – 3D Models and Renders
+
+The colors BAC 3D models carry, so board renders, structure assemblies, STEP exports and Blender scenes look like one product line. A material color says what a part is made of, nothing more: it carries no status and no brand meaning, and the status and nebula colors never appear on a model.
+
+- **One source.** The executable copy is the `material` group in `tokens.json` in bac-utils (§9). The KiCad library tools, `bac-cad-preview` and the structure generator take their colors from it; none keeps its own table.
+- **Color is the look.** The Color column is what a part should look like, in sRGB like every other token. It is what a renderer without a lift shows, what Blender and FreeCAD scenes use, and what the structure assemblies store.
+- **KiCad Value is what a KiCad library model stores.** KiCad's renderer brightens a model color by about 1.19 × value + 15 (measured in a raytraced kicad-cli 10.0.8 render), and anything above about \#C9 comes out white. A model in the KiCad library therefore stores the KiCad Value, so the KiCad render shows the Color (decided 2026-12-05). A renderer that shows KiCad boards maps those values back.
+- **Color only.** STEP stores one RGB value per face, with no gloss or metalness, and a STEP file stores hex ÷ 255. OCCT, and with it KiCad and FreeCAD, reads `COLOUR_RGB` as sRGB. A format with linear color, such as glTF or a Blender material, converts the value. Each material was chosen to read as what it is from color alone and checked in a render, not as a flat swatch: the mask, gold and tin are the colors `bac-cad-preview` renders boards in, the rest were checked in KiCad.
+- **Every face gets a material.** A model with no color, or with a vendor color outside this table, is recolored to the closest material before it goes into a library. Part files of the structure stay uncolored; the assemblies are colored.
+
+| **Token** | **Color** | **KiCad Value** | **Use** |
+|----|----|----|----|
+| --material-epoxy-black | \#2B2B2B | \#171717 | Mold compound: IC and module bodies, resistor top coat |
+| --material-plastic-black | \#161616 | \#050505 | Black housings: connectors, switches, LCP and PA parts |
+| --material-plastic-gray | \#787878 | \#585858 | Gray housings |
+| --material-white | \#F4F3EE | \#C0BFBB | Natural nylon housings, alumina, white LED bodies |
+| --material-ceramic | \#A68B6B | \#7E684D | MLCC bodies |
+| --material-ferrite | \#4A4846 | \#312F2E | Inductor and bead bodies |
+| --material-glass | \#CBDCDC | \#9EACAC | Glass, clear epoxy, optical windows |
+| --material-tin | \#C4C6C8 | \#98999B | Leads, terminations, tinned pads, shield cans |
+| --material-steel | \#A6A5A0 | \#7E7E79 | Steel and nickel plating: screws, spacers, crystal lids, RF connector bodies, the electroless-nickel EPS heatsink |
+| --material-gold | \#C9A55A | \#9C7E3F | Gold contacts and plated pins; the ENIG pad color in BAC renders |
+| --material-copper | \#B87333 | \#8E541E | Bare copper, busbars, coil wire |
+| --material-bronze | \#B08D57 | \#87693C | Tin bronze (CuSn8): springs, plungers |
+| --material-aluminum-clear | \#BDC1C6 | \#929599 | EN AW-6061, clear anodized (Type II): dev parts, flight frames, EPS bay |
+| --material-aluminum-black | \#303236 | \#1B1D20 | EN AW-6061, black anodized: flight rails and end plates |
+| --material-peek | \#C6B48E | \#998A6A | PEEK, unfilled natural: inserts, standoffs, actuators, bushings |
+| --material-pla | \#DA291C | \#AA150B | FDM prints (PLA): dev printed parts, cell dummies, jigs – RBF red, never flight |
+| --material-led-red | \#D8281E | \#A8150C | Red LED (620–630 nm) |
+| --material-led-yellow | \#F2C200 | \#BE9600 | Yellow LED (588–590 nm) |
+| --material-led-green | \#6CC24A | \#4E9631 | Green LED (565–575 nm) |
+| --material-led-blue | \#2F7FE0 | \#1A5EAF | Blue LED (465–470 nm) |
+| --material-led-white | \#FAF8EC | \#C5C3B9 | White LED, phosphor lens |
+| --material-board-mask-green | \#1F5C3A | \#00381D | Green solder mask |
+| --material-board-silk-white | \#F0F0EC | \#F0F0EC | White silkscreen |
+| --material-board-substrate | \#6D744B | \#6D744B | FR4 board edge |
+| --material-reference-volume | \#8A8A8A | \#676767 | Keep-out and envelope volumes (modules, antennas, switches), 70 % transparent |
+
+- **LEDs** are shown in their lit color so a render shows which indicator is which. The colors follow the standard wavelengths of the Interface Design Guide §12. Yellow is the only caution color.
+- **RBF red** marks printed parts, as `bac-cad-preview` has always rendered them: prints and jigs, never flight hardware. It sits close to --material-led-red; the two never meet on one part.
+- **Boards.** The mask, silkscreen and substrate are set as user-defined colors in the KiCad board stackup (the mask at alpha D4), so the 3D viewer and the STEP export use them. KiCad 10 draws the ENIG finish in its own saturated yellow (about \#F4D823), which the stackup cannot change; BAC renders draw ENIG pads in --material-gold.
+- **Reference volumes** are 70 % transparent where the format allows it (STEP transparency 0.7). A renderer that draws everything opaque shows them in plain gray.
 
 ## 5. Form & Layout Foundations
 
@@ -479,12 +522,15 @@ Current exemplar families include:
 
 15. The BAC name and marks are not open source: their use by others follows the **BAC Trademark Policy**.
 
+16. **3D models carry the material palette** (§4.6): a color says what a part is made of, never a status; KiCad library models store the KiCad Value.
+
 ## 12. Version History
 
 The BAC governance guides are independently versioned. Product and subsystem documentation follows the version of the artifact it documents; see the BAC Project & Tooling Guide for the full documentation rule.
 
 | **Version** | **Date** | **Change** |
 |------------|-------------|-----------------------------------------------------------------|
+| 1.8 | 2026-12-05 | New §4.6: the material palette for 3D models and renders – 26 materials for component bodies, metals, polymers, LEDs, boards and reference volumes, each as the color a part should look like and as the value a KiCad library model stores (calibrated for KiCad's renderer, decided 2026-12-05); the `material` group in `tokens.json` as the one source for the KiCad library tools, `bac-cad-preview` and the structure generator. §11: the palette as non-negotiable 16. |
 | 1.7 | 2026-11-26 | §8: the stacked logo with tagline, its tagline in IBM Plex Mono Medium, replacing "It has no tagline variant", and the tagline badges for both lockups – the badge with the rectangle reaching down to the tagline. The marks stay at v4r1. |
 | 1.6 | 2026-11-19 | §8: the stacked logo – the symbol above the wordmark at 52.5 % of the cube height in Nunito 500, gap 100 – and its badge, with the rectangle reaching up to the hexagon's lower corners; replaces "There is no stacked lockup". The badge offset corrected to 60, as the files have always been built. The marks stay at v4r1: the symbol, wordmark and logo are unchanged. §10: the file names. |
 | 1.5 | 2026-10-30 | §10: the reference gallery ships an unchanged copy of the generated symbol file. |
