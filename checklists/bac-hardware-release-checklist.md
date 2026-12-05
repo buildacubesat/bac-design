@@ -71,9 +71,12 @@ The steps for releasing one or more boards from a bac-hardware feature branch. C
     ```
 14. Make release commit, signed off
     - Update revision history in README
-    - `releases/[vVrR].md` is part of this commit
+    - Add the board folder as a whole – KiCad files, README and `releases/[vVrR].md` – plus the repo README and any library file changed for this board. Naming single files is how the final board gets left out of the tag
     - Commit message: `[tag]`
     ```
+    git add [boardfolder] README.md
+    git add <library files changed for this board>
+    git status
     git commit -s -m "[tag]"
     ```
 15. Make signed tag
@@ -92,6 +95,14 @@ The steps for releasing one or more boards from a bac-hardware feature branch. C
     git tag -s [tag] -m "Release [display]"
     ```
     *The second line is only needed for a tag that was already pushed. Other machines drop the old tag with step 3.*
+
+    Then fill the commit hash into Version Control in `releases/[vVrR].md` – the summary cannot hold the hash of its own commit – and commit it on the feature branch before the push:
+    ```
+    git rev-parse [tag]^{commit}
+    git add [boardfolder]/releases/[vVrR].md
+    git commit -s -m "[tag]: commit hash in release summary"
+    ```
+    *From here the diff of this step lists `releases/[vVrR].md` and nothing else. That is expected; any other file is a design change after the tag.*
 17. Repeat steps 4–16 for all remaining boards in the branch
 
 18. Push commits and tags
@@ -105,10 +116,11 @@ The steps for releasing one or more boards from a bac-hardware feature branch. C
 **Codeberg Releases** *(repeat for each board)*
 
 19. Create Codeberg release from tag
-    - Run the diff of step 16 once more: it still prints nothing
+    - Run the diff of step 16 once more: it lists `releases/[vVrR].md` at most
     - Title: `[display]`
     - Upload artifacts from Desktop: the ZIP (Gerbers, drill, centroid), schematic PDF, dev BOM CSV, BOM HTML, render WebP, the pinout WebP if there is one, panel files if the board is panelized, the frozen dev project as a ZIP
-    - Upload the PCBWay fabrication and assembly instructions (`.md`)
+    - Upload the PCBWay fabrication and assembly instructions, `…-pcbway-ordering.md` and `…-pcbway-assembly.md` (step 10). They are written by hand, not by `bac-kicad-generate-artifacts`, so they are not on the Desktop with the rest
+    - Check the attachment list against "Files in This Release" in the summary: every file marked Included is attached
     - Attach the STEP model like the other files, also the large ones (about 16 MB for the 6-layer boards). Release files are not kept on external storage: such a link breaks when the other place changes
     - Attach only what this list names – Codeberg's storage is shared with every other project there
     - Release notes: the text of `releases/[vVrR].md`, unchanged. A later correction goes into the file first and from there into the release
@@ -135,6 +147,7 @@ The steps for releasing one or more boards from a bac-hardware feature branch. C
     git switch main
     git pull
     ```
+    *If `main` is checked out in a second worktree (e.g. `~/bac/bac-hardware-main`), `git switch main` fails and the next commands would run on the feature branch. Run steps 23–25 in that worktree instead: `cd` there, then `git pull`.*
 24. Merge feature branch with a descriptive commit
     ```
     git merge --no-ff <branch> -m "merge: <branch description> into main
@@ -149,7 +162,12 @@ The steps for releasing one or more boards from a bac-hardware feature branch. C
     ```
     *Tags travel with their commits – all releases now point to commits reachable from `main`. Never squash and never rebase a tagged branch: either leaves the tags off `main`.*
 
-26. Delete the feature branch
+26. Delete the feature branch – a separate step, once every tag of this branch is on `main`
+    ```
+    git fetch
+    git tag --merged origin/main | grep [tag]
+    ```
+    *Each tag of the branch is listed. Then:*
     ```
     git branch -d <branch>
     git push origin --delete <branch>

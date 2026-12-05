@@ -1,6 +1,6 @@
 # BAC Guide Rules – Condensed Checklist for Reviewing Utils
 
-- Source: BAC Project & Tooling Guide v0.22 (2026-12-02), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.7 (2026-11-26), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.1 (2026-11-12).
+- Source: BAC Project & Tooling Guide v0.23 (2026-12-05), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.8 (2026-12-05), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.1 (2026-11-12).
 
 ## Project-Wide
 
