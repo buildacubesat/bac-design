@@ -1,6 +1,6 @@
 # BAC Project & Tooling Guide
 
-**Build a CubeSat – project, software and tooling standard.** Version 0.23, 2026-12-05
+**Build a CubeSat – project, software and tooling standard.** Version 0.24, 2026-12-08
 
 This document defines engineering, software, repository, data, and implementation conventions used across the BAC project. It is the primary reference for LLMs and human contributors when creating or updating project tooling and technical workflows. The goal is consistency, not uniformity – each tool context has its own implementation constraints, but project conventions remain predictable and maintainable.
 
@@ -65,6 +65,8 @@ v<version>r<revision>[.<patch>][-<variant>]
 
 
 Examples: v1r2, v3r4.1, v2r2.1-flight. The version increments on significant redesigns; the revision on iterative changes; the optional patch on minor corrections; the variant suffix distinguishes build configurations, for example -flight or -proto.
+
+A release tag covers one item (decided 2026-12-08). Variants of an item that always change together – a change to one would also be made to all others – share one tag, for example every rail size and edge in rail-v3r1 or all parts of the deployment switch. Variants that change on their own get one tag each, for example each end piece of the structure. The merge message lists every tag the branch releases.
 
 Software uses [<u>Semantic Versioning 2.0.0</u>](https://semver.org/): MAJOR.MINOR.PATCH, for example 1.2.3. In pyproject.toml and --version output, prefix with v: v1.2.3.
 
@@ -308,7 +310,7 @@ Every board and part in a README index, a release table or a docs page carries o
 
 bac-hardware and bac-structure use the same labels. A status the table does not cover is a reason to change the table here, not to invent a label in a README.
 
-`RELEASED` is set when the revision is tested, or when its copper is identical to a tested revision and the release says so. The item that gives way carries the pointer: a "Superseded by" line names the newer revision of the same item, a "Successor" line names a different board or part that replaces it. Both lines are optional and sit in the header of the old revision's release summary, below its status (release summary template, bac-docs `templates/`).
+`RELEASED` is set when the revision is tested, or when its copper is identical to a tested revision and the release says so. The item that gives way carries the pointer: a "Superseded by" line names the newer revision of the same item, a "Successor" line names a different board or part that replaces it. Both lines are optional and sit in the header of the old revision's release summary, below its status (release summary template, bac-design `templates/hardware/`).
 
 A repository's tool table uses the same labels (decided 2026-11-28): `RELEASED` for a tool with a directory, tests and a version, `DEVELOPMENT` for one that is being built or planned and has no version yet. bac-utils does so since 0.28.0.
 
@@ -1025,6 +1027,7 @@ Values are right-aligned by Blender's default prop() rendering. Do not override 
 
 | **Version** | **Date** | **Change** |
 |------------|-------------|-----------------------------------------------------------------|
+| 0.24        | 2026-12-08 | Section 2.2: the release grouping rule – variants that always change together share one tag, variants that change on their own get one each (decided 2026-12-08, from bac-structure). Section 2.11: the release summary template named in bac-design `templates/hardware/`, where the board README, release summary and PCBWay templates moved from bac-docs `templates/`. |
 | 0.23        | 2026-12-05 | Section 2.11: the "Successor" line described as in the release summary template – a different board or part that replaces the item; both pointer lines optional, in the header of the old revision's summary; the template is in bac-docs `templates/`, not bac-hardware (GD-9). |
 | 0.22        | 2026-12-02 | Section 2.11: the "Superseded by" and "Successor" lines corrected – both sit on the item that gives way; "Superseded by" names the newer revision of the same item, "Successor" a different board or part. Section 2.12: `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md` link the code as https://bac.page/conduct; bac-ground's variant of the DCO check (GitHub API); how the check is required – `DCO*` in the branch protection of the Codeberg repositories, enforced for admins, `sign-off` through a ruleset with an admin bypass on bac-design and bac-utils; direct pushes carry the sign-off too. Section 7: item 16 follows. |
 | 0.21        | 2026-11-28 | The guides alignment of bac-utils (step 2g, repository 0.28.0) written down. Section 2.11: `RELEASED` needs a tested revision or copper identical to one; "Superseded by" and "Successor" lines; tool tables use the labels; rule T2. Section 3.9: 48 lines for every help. Section 4.3, 4.4, 4.7: the label rule for notebooks with its examples in Title Case, the note on marimo buttons. Section 6: what a short preposition is and where a short word still takes a capital; American spelling includes names, with the old key read for one more release; the rule for generated files a --check compares. |
