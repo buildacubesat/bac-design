@@ -7,7 +7,7 @@ bac-design holds the normative text of the BAC guides. A change of meaning – a
 - A guide change is made on a feature branch (`guides/<topic>`) and merged into `main` with `git merge --no-ff` – never squashed. From outside, open a pull request on GitHub.
 - A guide change bumps that guide's version and adds a line at the top of its version history (Project & Tooling Guide §6); the guide table in `README.md` follows.
 - `exports/` is rebuilt with `bac-design-export` from bac-utils. The Markdown in `guides/` is authoritative.
-- `assets/` and `templates/` are written by `bac-brand-assets` in bac-utils and never edited by hand; a change goes into the generator.
+- `assets/` and the letterhead and slides in `templates/` are written by `bac-brand-assets` in bac-utils and never edited by hand; a change goes into the generator. The Markdown templates in `templates/hardware/` are edited by hand.
 - Title Case headings, American spelling, straight apostrophes, the Gedankenstrich (–) and no emoji.
 
 ## 2. Developer Certificate of Origin

@@ -59,7 +59,7 @@ A release is one tag per part. Variants that always change together share one ta
 7. Check the ordering instructions, `bac-[tag]-pcbway-ordering.md` (machined) or `bac-[tag]-printing.md` (printed), against the PCBWay CNC form: material, surface finish, tolerance, threads
 8. Update repo README: part index, version and status label (`TESTING` until this version is tested, then `RELEASED`; see step 18)
 9. Make or update the release summary
-   - Copy `fabrication/release/[tag]/RELEASE-SUMMARY.md` to `releases/[tag].md` and fill in every `[bracket]`. It follows the bac-docs release summary template. This file is the only copy: the Codeberg release takes its text from it
+   - Copy `fabrication/release/[tag]/RELEASE-SUMMARY.md` to `releases/[tag].md` and fill in every `[bracket]`. It follows the release summary template in `templates/hardware/`. This file is the only copy: the Codeberg release takes its text from it
    - Links are full URLs, never relative: the text is shown outside the repository
    - Open an issue for every open test and to-do item, and a tracking issue for the next version; link them in the summary ("Tracked in #…") and put them into their milestone
 10. Make or update bac-page URL:

@@ -44,11 +44,11 @@ The steps for releasing one or more boards from a bac-hardware feature branch. C
    - Every BOM line has a part number; footprints that take several parts carry the right quantity
 6. If needed: manually make pinout graphic
 7. If BOM: make manual corrections and notes, upload to DigiKey for a public list, add tags like `[tag]` or e.g. `devkit-v1` if part of an assembly – copy the public list URL for use in step 10 and the release
-8. Make or update README from template (bac-docs `templates/`)
+8. Make or update README from template (bac-design `templates/hardware/`)
    - Add DigiKey public list URL as sourcing instructions link
    - Open problems of this revision go under Known Limitations; test reports and to-do lists do not go into the README
 9. Update repo README: board index, version and status label (`TESTING` until this revision is tested, then `RELEASED`; see step 19)
-10. Make or update release summary from template (bac-docs `templates/`)
+10. Make or update release summary from template (bac-design `templates/hardware/`)
     - Save it as `releases/[vVrR].md` in the board folder. This file is the only copy: the Codeberg release takes its text from it and docs.buildacubesat.space pulls it in
     - Links are full URLs, never relative: the text is shown outside the repository
     - Add DigiKey public list URL as sourcing instructions link

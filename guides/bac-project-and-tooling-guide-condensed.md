@@ -1,6 +1,6 @@
 # BAC Guide Rules – Condensed Checklist for Reviewing Utils
 
-- Source: BAC Project & Tooling Guide v0.23 (2026-12-05), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.8 (2026-12-05), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.1 (2026-11-12).
+- Source: BAC Project & Tooling Guide v0.24 (2026-12-08), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.8 (2026-12-05), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.1 (2026-11-12).
 
 ## Project-Wide
 
@@ -11,7 +11,7 @@
 - Legal entity: nihil.space GmbH only; never the LLC.
 - Brand marks (name, BAC, cube mark, wordmark, lockup) are not openly licensed: BAC Trademark Policy. A repository that ships logo artwork says so in its README's license section.
 
-- Software versioning: SemVer, displayed with a v prefix (bac-toolname v0.1.0). Hardware: v\<version\>r\<revision\>\[.\<patch\>\]\[-\<variant\>\]. Git tags \<tool\>-v\<X.Y.Z\> only where another repo pins the version; merge commits (git merge --no-ff), never squash, never rebase a tagged branch.
+- Software versioning: SemVer, displayed with a v prefix (bac-toolname v0.1.0). Hardware: v\<version\>r\<revision\>\[.\<patch\>\]\[-\<variant\>\]; one release tag per item, variants that always change together share it. Git tags \<tool\>-v\<X.Y.Z\> only where another repo pins the version; merge commits (git merge --no-ff), never squash, never rebase a tagged branch.
 
 - Attribution fields: legal-entity field → nihil.space GmbH; project field → Build a CubeSat; one mixed field → Build a CubeSat by nihil.space GmbH. KiCad Company, STEP organization, 3MF Designer are entity fields; STL has none.
 
