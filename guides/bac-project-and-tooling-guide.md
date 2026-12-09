@@ -1,6 +1,6 @@
 # BAC Project & Tooling Guide
 
-**Build a CubeSat – project, software and tooling standard.** Version 0.24, 2026-12-08
+**Build a CubeSat – project, software and tooling standard.** Version 0.25, 2026-12-09
 
 This document defines engineering, software, repository, data, and implementation conventions used across the BAC project. It is the primary reference for LLMs and human contributors when creating or updating project tooling and technical workflows. The goal is consistency, not uniformity – each tool context has its own implementation constraints, but project conventions remain predictable and maintainable.
 
@@ -138,6 +138,8 @@ Do not redefine the BAC visual system in tooling code or project documentation.
 - Use of font ligatures is encouraged where appropriate.
 
 - Axis directions are written with letters only: Xm, Xp, Ym, Yp, Zm, Zp. Never -X, +Y or any other sign notation. In command-line values and file names the letters are lowercase: xp, xm, yp, ym, zp, zm (--face zp). A tool may accept other spellings as aliases but prints the letter form.
+
+- Stack boards – the boards that lie in the XY plane, one above the other in the stack – face their top side (F.Cu, the top copper layer in KiCad) toward Zp wherever possible, with or without bacBus connectors, so that the bacBus connectors line up from board to board (decided 2026-12-08). Side panels and the bacBus interconnects stand outside the XY plane and are not covered. Known exception: in Dev Kit v1r2 the Zm Z-End Breadboard faces Zm, because the Zm End Frame for Antenna is the Zp frame turned over (mirrored M3 bosses).
 
 ### 2.7 Data Exchange Formats
 
@@ -1027,6 +1029,7 @@ Values are right-aligned by Blender's default prop() rendering. Do not override 
 
 | **Version** | **Date** | **Change** |
 |------------|-------------|-----------------------------------------------------------------|
+| 0.25        | 2026-12-09 | Section 2.6: stack boards (in the XY plane) face F.Cu toward Zp wherever possible; side panels and bacBus interconnects not covered; the Dev Kit v1r2 Zm Z-End Breadboard as the known exception (decided 2026-12-08, from Dev Kits via Docs). |
 | 0.24        | 2026-12-08 | Section 2.2: the release grouping rule – variants that always change together share one tag, variants that change on their own get one each (decided 2026-12-08, from bac-structure). Section 2.11: the release summary template named in bac-design `templates/hardware/`, where the board README, release summary and PCBWay templates moved from bac-docs `templates/`. |
 | 0.23        | 2026-12-05 | Section 2.11: the "Successor" line described as in the release summary template – a different board or part that replaces the item; both pointer lines optional, in the header of the old revision's summary; the template is in bac-docs `templates/`, not bac-hardware (GD-9). |
 | 0.22        | 2026-12-02 | Section 2.11: the "Superseded by" and "Successor" lines corrected – both sit on the item that gives way; "Superseded by" names the newer revision of the same item, "Successor" a different board or part. Section 2.12: `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md` link the code as https://bac.page/conduct; bac-ground's variant of the DCO check (GitHub API); how the check is required – `DCO*` in the branch protection of the Codeberg repositories, enforced for admins, `sign-off` through a ruleset with an admin bypass on bac-design and bac-utils; direct pushes carry the sign-off too. Section 7: item 16 follows. |

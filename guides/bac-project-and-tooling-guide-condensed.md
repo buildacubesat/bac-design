@@ -1,6 +1,6 @@
 # BAC Guide Rules – Condensed Checklist for Reviewing Utils
 
-- Source: BAC Project & Tooling Guide v0.24 (2026-12-08), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.8 (2026-12-05), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.1 (2026-11-12).
+- Source: BAC Project & Tooling Guide v0.25 (2026-12-09), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.8 (2026-12-05), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.1 (2026-11-12).
 
 ## Project-Wide
 
@@ -24,6 +24,7 @@
 - The thousands separator is display only. CSV, JSON and TOML carry plain unformatted numbers.
 
 - Axis directions use letters: Xm, Xp, Ym, Yp, Zm, Zp. Never -X or +Y. Lowercase in command-line values and file names (--face zp).
+- Stack boards (XY plane) face F.Cu toward Zp wherever possible; side panels and bacBus interconnects are not covered.
 
 - Titles are matter-of-fact: "Power Budget Breakdown", not "Where the Watts Go".
 
