@@ -8,7 +8,7 @@ Build a CubeSat – the design guides: the normative text for the BAC identity, 
 | :-- | :-- | :-- |
 | [BAC Identity Guide](guides/bac-identity-guide.md) | 1.8 | Brand, voice, typography, color, form, imagery, the Ops and Mission modes |
 | [BAC Interface Design Guide](guides/bac-interface-design-guide.md) | 1.1 | Interaction, the five-state system, accessibility, components, data visualization, the terminal profile, physical indicators |
-| [BAC Project & Tooling Guide](guides/bac-project-and-tooling-guide.md) | 0.24 | Licensing, contributions and sign-off, versioning, repositories, data formats, status labels, CLI and marimo implementation, documentation process |
+| [BAC Project & Tooling Guide](guides/bac-project-and-tooling-guide.md) | 0.25 | Licensing, contributions and sign-off, versioning, repositories, data formats, status labels, CLI and marimo implementation, documentation process |
 | [BAC Project & Tooling Guide – condensed](guides/bac-project-and-tooling-guide-condensed.md) | follows the three above | The checklist used when reviewing tools |
 | [BAC Trademark Policy](guides/bac-trademark-policy.md) | 1.3 | How others may use the Build a CubeSat and Rocinante names and marks |
 | [BAC Code of Conduct](guides/bac-code-of-conduct.md) | 1.1 | How people treat each other in every BAC repository, on Discord and at events; how to report a problem |
@@ -51,6 +51,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md): changes land on a feature branch, and 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.8.2 | 2026-12-09 | Project & Tooling Guide 0.25 in the guide table: §2.6 the board orientation rule – stack boards face F.Cu toward Zp wherever possible, side panels and bacBus interconnects excepted; the condensed checklist follows. |
 | 1.8.1 | 2026-12-09 | Structure release checklist on the `freecad26/<part>/` layout of bac-structure: prerequisites (FreeCAD 26.3, fetching the boards), the release files in `releases/<version>/artifacts/`, the summary filled in place, the part folder in the release commit, the shorter tags. |
 | 1.8.0 | 2026-12-08 | `checklists/`: the structure release checklist, modelled on the hardware one (from bac-structure). `templates/hardware/`: the board README (full and minimal), release summary and PCBWay fabrication and assembly templates, moved from bac-docs `templates/`; §4 describes them. Project & Tooling Guide 0.24 in the guide table (§2.2 the release grouping rule, §2.11 names the new place), the condensed checklist follows. Hardware release checklist steps 8 and 10 point to `templates/hardware/`. `CONTRIBUTING.md`: only the letterhead and slides in `templates/` are generated. |
 | 1.7.1 | 2026-12-05 | Project & Tooling Guide 0.23 in the guide table: §2.11 describes the "Successor" line as the release summary template does and names where the template lives (GD-9); the condensed checklist follows and names Identity Guide 1.8. Hardware release checklist: the board folder added as a whole, the hand-written PCBWay files in the upload step, the follow-up commit with the commit hash, the merge in the main worktree and the branch deletion after the tag check (from the LR2021 v1r1 release). |
