@@ -6,7 +6,7 @@ Build a CubeSat – the design guides: the normative text for the BAC identity, 
 
 | Guide | Version | Governs |
 | :-- | :-- | :-- |
-| [BAC Identity Guide](guides/bac-identity-guide.md) | 1.8 | Brand, voice, typography, color, form, imagery, the Ops and Mission modes |
+| [BAC Identity Guide](guides/bac-identity-guide.md) | 1.9 | Brand, voice, typography, color, form, imagery, the Ops and Mission modes |
 | [BAC Interface Design Guide](guides/bac-interface-design-guide.md) | 1.1 | Interaction, the five-state system, accessibility, components, data visualization, the terminal profile, physical indicators |
 | [BAC Project & Tooling Guide](guides/bac-project-and-tooling-guide.md) | 0.25 | Licensing, contributions and sign-off, versioning, repositories, data formats, status labels, CLI and marimo implementation, documentation process |
 | [BAC Project & Tooling Guide – condensed](guides/bac-project-and-tooling-guide-condensed.md) | follows the three above | The checklist used when reviewing tools |
@@ -51,6 +51,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md): changes land on a feature branch, and 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.8.3 | 2026-12-16 | Identity Guide 1.9 in the guide table: §2 the launch timing – publicly a launch no later than 2035, never NET; the condensed checklist follows. The release summary template's example note says "no later than" instead of NLT. |
 | 1.8.2 | 2026-12-09 | Project & Tooling Guide 0.25 in the guide table: §2.6 the board orientation rule – stack boards face F.Cu toward Zp wherever possible, side panels and bacBus interconnects excepted; the condensed checklist follows. |
 | 1.8.1 | 2026-12-09 | Structure release checklist on the `freecad26/<part>/` layout of bac-structure: prerequisites (FreeCAD 26.3, fetching the boards), the release files in `releases/<version>/artifacts/`, the summary filled in place, the part folder in the release commit, the shorter tags. |
 | 1.8.0 | 2026-12-08 | `checklists/`: the structure release checklist, modelled on the hardware one (from bac-structure). `templates/hardware/`: the board README (full and minimal), release summary and PCBWay fabrication and assembly templates, moved from bac-docs `templates/`; §4 describes them. Project & Tooling Guide 0.24 in the guide table (§2.2 the release grouping rule, §2.11 names the new place), the condensed checklist follows. Hardware release checklist steps 8 and 10 point to `templates/hardware/`. `CONTRIBUTING.md`: only the letterhead and slides in `templates/` are generated. |

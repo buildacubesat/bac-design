@@ -1,6 +1,6 @@
 # BAC Identity Guide
 
-**Build a CubeSat – Brand, visual & communication standard** Version 1.8, 2026-12-05
+**Build a CubeSat – Brand, visual & communication standard** Version 1.9, 2026-12-16
 
 > **Space for everyone.** This guide is the authoritative source for the Build a CubeSat (BAC) identity: brand usage, voice and tone, typography, color, form, imagery, graphic language, and the Ops/Mission communication modes. It is written so a human or an LLM can reproduce BAC's identity without a visual reference.
 >
@@ -45,6 +45,8 @@ The voice is **plain-spoken, technical, and honest.** Never marketing hype, neve
 - **Spelling.** American English everywhere: color, gray, behavior, license, center.
 
 - **Honesty over polish.** Ship the caveats: *"(WIP)"*, *"TBD"*, *"currently in development"*, *"PRELIMINARY DRAFT"*, *"These contribute zero cost – the rollup is a lower bound."* The rule: **fail loudly, succeed quietly.**
+
+- **Launch timing.** Publicly, BAC targets a launch **no later than 2035** – likely earlier, but that is the public line, so as not to overpromise. Write *no later than*; where an abbreviation is needed, NLT, spelled out on first use (*no later than (NLT) 2035*). Never NET: it means *no earlier than* and says the opposite (decided 2026-12-16).
 
 - **Technical specificity.** Exact part numbers and units (TI TPSM5D1806, STM32F405, 100×100×227 mm ±0.5, 2S2P, 12'059 CHF). Numbers are tabular and precise.
 
@@ -530,6 +532,7 @@ The BAC governance guides are independently versioned. Product and subsystem doc
 
 | **Version** | **Date** | **Change** |
 |------------|-------------|-----------------------------------------------------------------|
+| 1.9 | 2026-12-16 | §2: launch timing – publicly a launch no later than 2035, written *no later than* or NLT spelled out on first use, never NET (decided 2026-12-16). |
 | 1.8 | 2026-12-05 | New §4.6: the material palette for 3D models and renders – 26 materials for component bodies, metals, polymers, LEDs, boards and reference volumes, each as the color a part should look like and as the value a KiCad library model stores (calibrated for KiCad's renderer, decided 2026-12-05); the `material` group in `tokens.json` as the one source for the KiCad library tools, `bac-cad-preview` and the structure generator. §11: the palette as non-negotiable 16. |
 | 1.7 | 2026-11-26 | §8: the stacked logo with tagline, its tagline in IBM Plex Mono Medium, replacing "It has no tagline variant", and the tagline badges for both lockups – the badge with the rectangle reaching down to the tagline. The marks stay at v4r1. |
 | 1.6 | 2026-11-19 | §8: the stacked logo – the symbol above the wordmark at 52.5 % of the cube height in Nunito 500, gap 100 – and its badge, with the rectangle reaching up to the hexagon's lower corners; replaces "There is no stacked lockup". The badge offset corrected to 60, as the files have always been built. The marks stay at v4r1: the symbol, wordmark and logo are unchanged. §10: the file names. |
