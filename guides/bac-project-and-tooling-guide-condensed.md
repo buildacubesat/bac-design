@@ -1,6 +1,6 @@
 # BAC Guide Rules – Condensed Checklist for Reviewing Utils
 
-- Source: BAC Project & Tooling Guide v0.25 (2026-12-09), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.8 (2026-12-05), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.1 (2026-11-12).
+- Source: BAC Project & Tooling Guide v0.25 (2026-12-09), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.9 (2026-12-16), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.1 (2026-11-12).
 
 ## Project-Wide
 
@@ -20,6 +20,8 @@
 - Typography: Gedankenstrich (–) only, never em dash (—). Straight apostrophes. ' thousands separator for CHF and metric, comma for USD. × not x. Decimal point. Headings numbered 1., 1.1 – no trailing period on subsections.
 
 - Headings, titles and labels are Title Case everywhere: articles, conjunctions and prepositions of up to three letters lowercase, unless they open or close the heading or follow a dash or a colon; "With" and "From" take a capital; a command or file name in a heading is inline code. American spelling everywhere, names included: color, gray, behavior, license. bac-convention-check rules S2, T1 and T2 check spelling, headings and status labels.
+
+- Launch timing: "no later than 2035", or NLT spelled out on first use. Never NET (no earlier than).
 
 - The thousands separator is display only. CSV, JSON and TOML carry plain unformatted numbers.
 

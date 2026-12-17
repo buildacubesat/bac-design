@@ -31,7 +31,7 @@
 * Version: [vXrX]
 * Tested: [Yes | Yes (copper identical to vXrX) | No | Partially]
 * Notes:
-    * [Any notes relevant to manufacturing or testing status, e.g. "Will be updated after testing NLT [quarter]."]
+    * [Any notes relevant to manufacturing or testing status, e.g. "Will be updated after testing no later than [quarter]."]
 
 ### Compatibility
 
