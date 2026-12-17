@@ -6,7 +6,7 @@ Build a CubeSat – the design guides: the normative text for the BAC identity, 
 
 | Guide | Version | Governs |
 | :-- | :-- | :-- |
-| [BAC Identity Guide](guides/bac-identity-guide.md) | 1.9 | Brand, voice, typography, color, form, imagery, the Ops and Mission modes |
+| [BAC Identity Guide](guides/bac-identity-guide.md) | 1.10 | Brand, voice, typography, color, form, imagery, the Ops and Mission modes |
 | [BAC Interface Design Guide](guides/bac-interface-design-guide.md) | 1.1 | Interaction, the five-state system, accessibility, components, data visualization, the terminal profile, physical indicators |
 | [BAC Project & Tooling Guide](guides/bac-project-and-tooling-guide.md) | 0.25 | Licensing, contributions and sign-off, versioning, repositories, data formats, status labels, CLI and marimo implementation, documentation process |
 | [BAC Project & Tooling Guide – condensed](guides/bac-project-and-tooling-guide-condensed.md) | follows the three above | The checklist used when reviewing tools |
@@ -51,6 +51,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md): changes land on a feature branch, and 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.9.0 | 2026-12-17 | Identity Guide 1.10: Mission paper --space-paper \#F9F8F6, lighter and less saturated than \#F4F1EA (§4.2, §7); every export rebuilt, since the token stylesheet changed. The slides template still shows the old paper until its v1r3 rebuild. |
 | 1.8.3 | 2026-12-16 | Identity Guide 1.9 in the guide table: §2 the launch timing – publicly a launch no later than 2035, never NET; the condensed checklist follows. The release summary template's example note says "no later than" instead of NLT. |
 | 1.8.2 | 2026-12-09 | Project & Tooling Guide 0.25 in the guide table: §2.6 the board orientation rule – stack boards face F.Cu toward Zp wherever possible, side panels and bacBus interconnects excepted; the condensed checklist follows. |
 | 1.8.1 | 2026-12-09 | Structure release checklist on the `freecad26/<part>/` layout of bac-structure: prerequisites (FreeCAD 26.3, fetching the boards), the release files in `releases/<version>/artifacts/`, the summary filled in place, the part folder in the release commit, the shorter tags. |
