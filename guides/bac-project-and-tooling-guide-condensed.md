@@ -1,6 +1,6 @@
 # BAC Guide Rules – Condensed Checklist for Reviewing Utils
 
-- Source: BAC Project & Tooling Guide v0.25 (2026-12-09), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.9 (2026-12-16), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.1 (2026-11-12).
+- Source: BAC Project & Tooling Guide v0.26 (2026-12-21), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.9 (2026-12-16), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.1 (2026-11-12).
 
 ## Project-Wide
 
@@ -11,7 +11,7 @@
 - Legal entity: nihil.space GmbH only; never the LLC.
 - Brand marks (name, BAC, cube mark, wordmark, lockup) are not openly licensed: BAC Trademark Policy. A repository that ships logo artwork says so in its README's license section.
 
-- Software versioning: SemVer, displayed with a v prefix (bac-toolname v0.1.0). Hardware: v\<version\>r\<revision\>\[.\<patch\>\]\[-\<variant\>\]; one release tag per item, variants that always change together share it. Git tags \<tool\>-v\<X.Y.Z\> only where another repo pins the version; merge commits (git merge --no-ff), never squash, never rebase a tagged branch.
+- Software versioning: SemVer, displayed with a v prefix (bac-toolname v0.1.0). Hardware: v\<version\>r\<revision\>\[.\<patch\>\]\[-\<variant\>\], build variants -dev and -flight only (no -proto, no -edu); one release tag per item, variants that always change together share it. Git tags \<tool\>-v\<X.Y.Z\> only where another repo pins the version; merge commits (git merge --no-ff), never squash, never rebase a tagged branch.
 
 - Attribution fields: legal-entity field → nihil.space GmbH; project field → Build a CubeSat; one mixed field → Build a CubeSat by nihil.space GmbH. KiCad Company, STEP organization, 3MF Designer are entity fields; STL has none.
 
@@ -46,7 +46,7 @@
 
 - Every doc about a versioned thing has a version history section. READMEs and user guides follow their subject's version, with no separate doc version; BAC-FSW-\* and BAC-SBC-\* documents keep their own versions; docs-site pages without a versioned subject take their history from git (last-updated date).
 
-- SKUs: bac-\<cat\>-\<sub\>-\<name\>-\<versionstring\>\[-\<variant\>\], validated before API use.
+- SKUs: bac-\<cat\>-\<sub\>-\<name\>-\<versionstring\>\[-\<variant\>\], validated before API use against the Section 2.9 pattern plus its two checks (sub in its cat's list, no name token like v1r1). cat: dev, edu, flight, tool, merch – what the unit is sold as; -dev files sell as dev or edu, -flight files as flight. sub: closed list per cat. Name from the repository; a different design or a bundle is its own name, color in the name. Variants in order: size, eu, b, hdr. No build variant in a SKU.
 
 ## CLI Tools (Section 3)
 
