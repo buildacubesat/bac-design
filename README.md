@@ -8,7 +8,7 @@ Build a CubeSat – the design guides: the normative text for the BAC identity, 
 | :-- | :-- | :-- |
 | [BAC Identity Guide](guides/bac-identity-guide.md) | 1.10 | Brand, voice, typography, color, form, imagery, the Ops and Mission modes |
 | [BAC Interface Design Guide](guides/bac-interface-design-guide.md) | 1.1 | Interaction, the five-state system, accessibility, components, data visualization, the terminal profile, physical indicators |
-| [BAC Project & Tooling Guide](guides/bac-project-and-tooling-guide.md) | 0.25 | Licensing, contributions and sign-off, versioning, repositories, data formats, status labels, CLI and marimo implementation, documentation process |
+| [BAC Project & Tooling Guide](guides/bac-project-and-tooling-guide.md) | 0.26 | Licensing, contributions and sign-off, versioning, repositories, data formats, status labels, CLI and marimo implementation, documentation process |
 | [BAC Project & Tooling Guide – condensed](guides/bac-project-and-tooling-guide-condensed.md) | follows the three above | The checklist used when reviewing tools |
 | [BAC Trademark Policy](guides/bac-trademark-policy.md) | 1.3 | How others may use the Build a CubeSat and Rocinante names and marks |
 | [BAC Code of Conduct](guides/bac-code-of-conduct.md) | 1.1 | How people treat each other in every BAC repository, on Discord and at events; how to report a problem |
@@ -51,6 +51,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md): changes land on a feature branch, and 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.9.1 | 2026-12-21 | Project & Tooling Guide 0.26 in the guide table: §2.1 the storage case as the one product that is not open source, §2.2 the build variants -dev and -flight, §2.9 the SKU scheme with its closed lists, validation pattern and Shopify mapping (from Dev Kits); the condensed checklist follows. |
 | 1.9.0 | 2026-12-17 | Identity Guide 1.10: Mission paper --space-paper \#F9F8F6, lighter and less saturated than \#F4F1EA (§4.2, §7); every export rebuilt, since the token stylesheet changed. The slides template still shows the old paper until its v1r3 rebuild. |
 | 1.8.3 | 2026-12-16 | Identity Guide 1.9 in the guide table: §2 the launch timing – publicly a launch no later than 2035, never NET; the condensed checklist follows. The release summary template's example note says "no later than" instead of NLT. |
 | 1.8.2 | 2026-12-09 | Project & Tooling Guide 0.25 in the guide table: §2.6 the board orientation rule – stack boards face F.Cu toward Zp wherever possible, side panels and bacBus interconnects excepted; the condensed checklist follows. |

@@ -1,6 +1,6 @@
 # BAC Project & Tooling Guide
 
-**Build a CubeSat – project, software and tooling standard.** Version 0.25, 2026-12-09
+**Build a CubeSat – project, software and tooling standard.** Version 0.26, 2026-12-21
 
 This document defines engineering, software, repository, data, and implementation conventions used across the BAC project. It is the primary reference for LLMs and human contributors when creating or updating project tooling and technical workflows. The goal is consistency, not uniformity – each tool context has its own implementation constraints, but project conventions remain predictable and maintainable.
 
@@ -39,6 +39,8 @@ bac-software is Apache-2.0 (decided 2026-11-01, bac-software #194) because Zephy
 
 The BAC Marks – the name Build a CubeSat, the abbreviation BAC, the cube mark, the wordmark and their lockup – are excluded from all three licenses, also where they appear inside an openly licensed repository or file; their use by others follows the BAC Trademark Policy (https://github.com/buildacubesat/bac-design/blob/main/guides/bac-trademark-policy.md; nihil.space GmbH, hello@buildacubesat.space). A repository that ships logo artwork says so in its README's license section: "The Build a CubeSat name and logo are not covered by this repository's licenses; see the BAC Trademark Policy."
 
+One BAC product is not open source: the storage case. Its design is licensed from a third party, and its repository, bac-kit-case, is private and carries no open license. Its store page says so.
+
 Documentation follows what it describes (decided 2026-10-29). A README, release note or instruction file that belongs to a design – a board, a part, a tool – travels with the design under its repository's license: a board README in bac-hardware is CERN OHL-S 2.0, a tool README in bac-utils is MIT. Standalone prose – bac-docs, the guides, the engineering documents in bac-software (BAC-FSW-\*, BAC-SBC-\*) – is CC BY-SA 4.0. A repository that holds both states the split once in its README and carries both license texts; bac-software carries LICENSE (Apache-2.0) and LICENSE-CC-BY-SA-4.0.
 
 Older releases keep the license they were published under unless they have been explicitly relicensed; the license a release declares is authoritative. bac-hardware carries only the CERN OHL-S 2.0 text, because boards released under CC BY-SA 4.0 leave the repository with the yearly January archive; a board still in the repository under CC BY-SA 4.0 says so in its README. bac-structure was relicensed as a whole on 2026-10-24: every structure release, including those first published under CC BY-SA 4.0, is CERN OHL-S 2.0, which is possible because no one outside nihil.space GmbH holds copyright in a structure design. Copies downloaded before then stay usable under CC BY-SA 4.0.
@@ -64,7 +66,7 @@ v<version>r<revision>[.<patch>][-<variant>]
 
 
 
-Examples: v1r2, v3r4.1, v2r2.1-flight. The version increments on significant redesigns; the revision on iterative changes; the optional patch on minor corrections; the variant suffix distinguishes build configurations, for example -flight or -proto.
+Examples: v1r2, v3r4.1, v2r2.1-flight. The version increments on significant redesigns; the revision on iterative changes; the optional patch on minor corrections; the variant suffix distinguishes build configurations. The build variants are a closed list, -dev and -flight, both in every bac-structure release, for example bac-rail-2U-chamfer-v3r1-dev-model.step and …-flight-model.step. There is no -proto build: an item that is not ready carries `DEVELOPMENT` or `TESTING` (Section 2.11). There is no -edu build either: products for educational use are -dev builds. The repositories keep their suffixes; a SKU leaves the build variant out, because its cat carries it (Section 2.9).
 
 A release tag covers one item (decided 2026-12-08). Variants of an item that always change together – a change to one would also be made to all others – share one tag, for example every rail size and edge in rail-v3r1 or all parts of the deployment switch. Variants that change on their own get one tag each, for example each end piece of the structure. The merge message lists every tag the branch releases.
 
@@ -259,38 +261,82 @@ When a tool needs to reference a repo URL, link to Codeberg by default. Use GitH
 
 ### 2.9 SKU Conventions
 
-Tools that interact with the Shopify store, inventory, fulfillment, or any other part of the production pipeline must generate and parse SKUs according to this scheme:
+Tools that interact with the Shopify store, inventory, fulfillment, or any other part of the production pipeline must generate and parse SKUs according to this scheme, the only SKU scheme in BAC (decided 2026-12-09; BAC-HW-KIT-0001-R1 and similar forms are retired):
 
 ```text
 bac-<cat>-<sub>-<name-with-hyphens>-<versionstring>[-<variant>]
 ```
 
-
-
-| **Field**     | **Description**                                                                                                                            |
-|---------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| bac           | Mandatory prefix. Always lowercase.                                                                                                        |
-| cat           | Category, for example dev, flight, tool, merch.                                                                                            |
-| sub           | Subcategory, for example kit, adcs, eps, shirt.                                                                                            |
-| name          | Short product name slug, lowercase, no spaces, for example main-board, interconnect, logo.                                                 |
-| versionstring | Hardware versioning string per Section 2.2, for example v2r1, v3r4.1. Always present; SKUs are version-specific.                           |
-| variant       | Optional. Shop-specific differentiator: size (s, m, l, xl), color, or origin (eu for made in Europe). Omit if the product has no variants. |
+| **Field**     | **Description** |
+|---------------|-----------------|
+| bac           | Mandatory prefix. Always lowercase. |
+| cat           | What the unit is sold as, from a closed list: dev, edu, flight, tool, merch (table below). |
+| sub           | Subcategory, from the closed list of its cat (table below). |
+| name          | The item's name in its repository, lowercased, for example main-board, cm5-carrier-board, interconnect-25mm. Rules below. |
+| versionstring | v\<N\>r\<N\>[.\<N\>] per Section 2.2, for example v2r1, v3r4.1, without the build variant. Always present; SKUs are version-specific. |
+| variant       | Optional, from a closed list in a fixed order (table below). Omit if the product has no variants. |
 
 All fields are lowercase. Hyphens are the only separator. No spaces, underscores, or dots except within the versionstring patch field, so a fractional form factor writes its unit as the decimal point: 1.5U is 1u5, like v1r5.
+
+cat says what the unit is sold as, not what the design could do; flight capability of a design lives in the item register's domain (ground, flight, both). The same design can sit under several cats: an EPS main board sold for the Education Kit is bac-edu-eps-…, sold on its own for development bac-dev-eps-….
+
+| **cat** | **What is sold** |
+|---------|------------------|
+| dev     | Development hardware for ground use: dev kits, single boards, structure parts from the -dev files, interconnects, spares |
+| edu     | Products intended for educational use: education kits, and boards, structure parts and spares sold for them; built from the -dev files |
+| flight  | Units sold with a flight claim: structure parts from the -flight files, boards screened and tested with flight documentation |
+| tool    | Things to build, debug, handle or store hardware that are not part of a satellite |
+| merch   | Apparel, stickers, tags |
+
+A part from the -dev files is sold as dev or edu, one from the -flight files as flight. Example: bac-rail-2U-chamfer-v3r1-dev-model.step is sold as bac-dev-str-rail-2u-chamfer-v3r1.
+
+| **cat**           | **sub** |
+|-------------------|---------|
+| dev, edu, flight  | kit, adcs, bacbus, eps, inhibit, mcu, network, panel, rf, sbc, util, str |
+| tool              | debug, fixture, case |
+| merch             | shirt, sticker, tag |
+
+The hardware subs are the top-level folders of bac-hardware, utilities shortened to util, plus str for bac-structure parts. A new sub is a change to this guide, not a store decision.
+
+Names:
+
+- The name comes from the repository; the store invents no names for items that have one. bacbus/interconnect/25mm is interconnect-25mm, bac-rail-1.5U-chamfer is rail-1u5-chamfer.
+- A different design is a different name, never a variant: an interconnect length, a rail length or edge, a deployer-specific flight kit (kit-2u-exolaunch).
+- A bundle – a board kitted with its modules, or a kit such as the Dev Kit – is an item of its own, with its own name and version. Its contents are in the BOM, not in the SKU. Store picks the name of a bundle; a bundle with different contents is a different name.
+- Color belongs in the name, as a design: shirt-galaxy, not a color variant.
+- No name token may look like a versionstring.
+
+| **Order** | **Kind**       | **Tokens** |
+|-----------|----------------|------------|
+| 1         | Size (merch)   | s, m, l, xl, xxl |
+| 2         | Origin         | eu (made in Europe) |
+| 3         | Condition      | b (B-stock) |
+| 4         | Build          | hdr (headers fitted) |
+
+Each kind appears at most once, in this order: bac-merch-shirt-galaxy-v1r0-m-eu.
 
 Examples:
 
 ```text
-bac-dev-adc-magnetorquer-xy-2u-v2r1.1
-bac-edu-kit-1u5-v2r4
-bac-flight-kit-2u-v1r0-exolaunch
-bac-merch-rbftag-logo-v1r0-m
+bac-dev-kit-2u-v1r1
+bac-dev-adcs-magnetorquer-placeholder-xy-2u-v1r2
+bac-dev-str-rail-1u5-chamfer-v3r1
+bac-edu-kit-1u-v1r1
+bac-flight-kit-2u-exolaunch-v1r0
+bac-tool-debug-swd-breakout-v1r1
+bac-merch-tag-rbf-logo-v1r0
 bac-merch-shirt-galaxy-v1r0-eu
 ```
 
+When a tool reads or writes SKUs, validate against this pattern before passing them to any API:
 
+```text
+^bac-(dev|edu|flight|tool|merch)-([a-z0-9]+)-([a-z0-9]+(?:-[a-z0-9]+)*)-(v\d+r\d+(?:\.\d+)?)(-(?:s|m|l|xl|xxl))?(-eu)?(-b)?(-hdr)?$
+```
 
-When a tool reads or writes SKUs, validate against this pattern before passing them to any API. A SKU that does not match the scheme is an error, not a warning.
+Two more checks follow the pattern: the sub is in its cat's list, and no name token matches v\d+r\d+. A SKU that fails any of them is an error, not a warning.
+
+In Shopify, each hardware version is a product and each revision a variant; the SKU sits on the Shopify variant. Product "Dev Kit v1" carries bac-dev-kit-2u-v1r1 and, from v1r2, bac-dev-kit-2u-v1r2. A Shopify variant is not a SKU variant: Shopify options that change the contents are bundles with their own name.
 
 ### 2.10 Time Reference
 
@@ -1029,6 +1075,7 @@ Values are right-aligned by Blender's default prop() rendering. Do not override 
 
 | **Version** | **Date** | **Change** |
 |------------|-------------|-----------------------------------------------------------------|
+| 0.26        | 2026-12-21 | Section 2.2: the build variants a closed list, -dev and -flight; -proto removed, no -edu build; SKUs leave the build variant out. Section 2.1: the storage case as the one product that is not open source. Section 2.9: the SKU scheme approved 2026-12-09 and amended 2026-12-10 (from Dev Kits) – the only scheme; cat a closed list with edu for products intended for educational use and flight only with a flight claim; sub a closed list per cat; names from the repository, a different design a different name, bundles as items of their own, color in the name; the variant list and its order; the validation pattern and its two extra checks; the Shopify mapping; the examples corrected (adcs, the magnetorquer at v1r2, the 1U Education Kit, the deployer in the name, tag as a sub). |
 | 0.25        | 2026-12-09 | Section 2.6: stack boards (in the XY plane) face F.Cu toward Zp wherever possible; side panels and bacBus interconnects not covered; the Dev Kit v1r2 Zm Z-End Breadboard as the known exception (decided 2026-12-08, from Dev Kits via Docs). |
 | 0.24        | 2026-12-08 | Section 2.2: the release grouping rule – variants that always change together share one tag, variants that change on their own get one each (decided 2026-12-08, from bac-structure). Section 2.11: the release summary template named in bac-design `templates/hardware/`, where the board README, release summary and PCBWay templates moved from bac-docs `templates/`. |
 | 0.23        | 2026-12-05 | Section 2.11: the "Successor" line described as in the release summary template – a different board or part that replaces the item; both pointer lines optional, in the header of the old revision's summary; the template is in bac-docs `templates/`, not bac-hardware (GD-9). |
