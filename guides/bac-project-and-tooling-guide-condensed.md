@@ -1,6 +1,6 @@
 # BAC Guide Rules – Condensed Checklist for Reviewing Utils
 
-- Source: BAC Project & Tooling Guide v0.26 (2026-12-21), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.9 (2026-12-16), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.1 (2026-11-12).
+- Source: BAC Project & Tooling Guide v0.27 (2026-12-23), BAC Interface Design Guide v1.1 (2026-10-29), BAC Identity Guide v1.9 (2026-12-16), BAC Trademark Policy v1.3 (2026-11-01) and BAC Code of Conduct v1.1 (2026-11-12).
 
 ## Project-Wide
 
@@ -46,7 +46,7 @@
 
 - Every doc about a versioned thing has a version history section. READMEs and user guides follow their subject's version, with no separate doc version; BAC-FSW-\* and BAC-SBC-\* documents keep their own versions; docs-site pages without a versioned subject take their history from git (last-updated date).
 
-- SKUs: bac-\<cat\>-\<sub\>-\<name\>-\<versionstring\>\[-\<variant\>\], validated before API use against the Section 2.9 pattern plus its two checks (sub in its cat's list, no name token like v1r1). cat: dev, edu, flight, tool, merch – what the unit is sold as; -dev files sell as dev or edu, -flight files as flight. sub: closed list per cat. Name from the repository; a different design or a bundle is its own name, color in the name. Variants in order: size, eu, b, hdr. No build variant in a SKU.
+- SKUs: bac-\<cat\>-\<sub\>-\<name\>-\<versionstring\>\[-\<variant\>\], validated before API use against the Section 2.9 pattern plus its two checks (sub in its cat's list, no name token like v1r1). cat: dev, edu, flight, tool, merch – what the unit is sold as; -dev files sell as dev or edu, -flight files as flight. sub: closed list per cat. Name from the repository; a different design or a bundle is its own name, color in the name; printed versions end in fdm, other materials in the material; bought-in items start at v1r0. Variants in order: size, eu, b, hdr, pack (4pack, 10pack). No build variant in a SKU.
 
 ## CLI Tools (Section 3)
 

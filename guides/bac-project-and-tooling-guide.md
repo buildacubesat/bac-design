@@ -1,6 +1,6 @@
 # BAC Project & Tooling Guide
 
-**Build a CubeSat – project, software and tooling standard.** Version 0.26, 2026-12-21
+**Build a CubeSat – project, software and tooling standard.** Version 0.27, 2026-12-23
 
 This document defines engineering, software, repository, data, and implementation conventions used across the BAC project. It is the primary reference for LLMs and human contributors when creating or updating project tooling and technical workflows. The goal is consistency, not uniformity – each tool context has its own implementation constraints, but project conventions remain predictable and maintainable.
 
@@ -296,7 +296,7 @@ A part from the -dev files is sold as dev or edu, one from the -flight files as 
 | tool              | debug, fixture, case |
 | merch             | shirt, sticker, tag |
 
-The hardware subs are the top-level folders of bac-hardware, utilities shortened to util, plus str for bac-structure parts. A new sub is a change to this guide, not a store decision.
+The hardware subs are the top-level folders of bac-hardware, utilities shortened to util, plus str for bac-structure parts and the fasteners that go with them. A new sub is a change to this guide, not a store decision.
 
 Names:
 
@@ -304,6 +304,10 @@ Names:
 - A different design is a different name, never a variant: an interconnect length, a rail length or edge, a deployer-specific flight kit (kit-2u-exolaunch).
 - A bundle – a board kitted with its modules, or a kit such as the Dev Kit – is an item of its own, with its own name and version. Its contents are in the BOM, not in the SKU. Store picks the name of a bundle; a bundle with different contents is a different name.
 - Color belongs in the name, as a design: shirt-galaxy, not a color variant.
+- A printed version of a machined part ends its name in fdm: end-plate-fdm. A part the repository already names as printed keeps that name: pcb-holder-fdm.
+- A part sold in a material other than its standard one ends its name in the material: eps-bay-insert-18650-peek, eps-bay-insert-18650-6061. The standard material has no token.
+- Several identical pieces sold together are a pack: the item's SKU plus the pack variant, bac-dev-str-cap-screw-m3x10-a2-v1r0-10pack. A second pack size is a second SKU, and a single piece has no token. Different parts that make up one item, such as the two jaws of a clamp, are not a pack.
+- A bought-in item has no repository, so its name describes it, with sizes and material grade: swd-ribbon-cable-150mm, cap-screw-m3x10-a2. A decimal point in a metric size is dropped: M2.5 × 5 is m25x5. Without a BAC version it starts at v1r0; the revision goes up when the item changes in a way the buyer would notice.
 - No name token may look like a versionstring.
 
 | **Order** | **Kind**       | **Tokens** |
@@ -312,6 +316,7 @@ Names:
 | 2         | Origin         | eu (made in Europe) |
 | 3         | Condition      | b (B-stock) |
 | 4         | Build          | hdr (headers fitted) |
+| 5         | Pack           | \<N\>pack, two or more identical pieces: 4pack, 10pack |
 
 Each kind appears at most once, in this order: bac-merch-shirt-galaxy-v1r0-m-eu.
 
@@ -321,9 +326,12 @@ Examples:
 bac-dev-kit-2u-v1r1
 bac-dev-adcs-magnetorquer-placeholder-xy-2u-v1r2
 bac-dev-str-rail-1u5-chamfer-v3r1
+bac-dev-str-end-plate-fdm-v2r1
+bac-dev-str-cap-screw-m3x10-a2-v1r0-10pack
 bac-edu-kit-1u-v1r1
 bac-flight-kit-2u-exolaunch-v1r0
 bac-tool-debug-swd-breakout-v1r1
+bac-tool-debug-swd-ribbon-cable-150mm-v1r0
 bac-merch-tag-rbf-logo-v1r0
 bac-merch-shirt-galaxy-v1r0-eu
 ```
@@ -331,12 +339,12 @@ bac-merch-shirt-galaxy-v1r0-eu
 When a tool reads or writes SKUs, validate against this pattern before passing them to any API:
 
 ```text
-^bac-(dev|edu|flight|tool|merch)-([a-z0-9]+)-([a-z0-9]+(?:-[a-z0-9]+)*)-(v\d+r\d+(?:\.\d+)?)(-(?:s|m|l|xl|xxl))?(-eu)?(-b)?(-hdr)?$
+^bac-(dev|edu|flight|tool|merch)-([a-z0-9]+)-([a-z0-9]+(?:-[a-z0-9]+)*)-(v\d+r\d+(?:\.\d+)?)(-(?:s|m|l|xl|xxl))?(-eu)?(-b)?(-hdr)?(-(?:[2-9]|[1-9]\d+)pack)?$
 ```
 
 Two more checks follow the pattern: the sub is in its cat's list, and no name token matches v\d+r\d+. A SKU that fails any of them is an error, not a warning.
 
-In Shopify, each hardware version is a product and each revision a variant; the SKU sits on the Shopify variant. Product "Dev Kit v1" carries bac-dev-kit-2u-v1r1 and, from v1r2, bac-dev-kit-2u-v1r2. A Shopify variant is not a SKU variant: Shopify options that change the contents are bundles with their own name.
+In Shopify, each hardware version is a product and each revision a variant; the SKU sits on the Shopify variant. Product "Dev Kit v1" carries bac-dev-kit-2u-v1r1 and, from v1r2, bac-dev-kit-2u-v1r2. A Shopify variant is not a SKU variant: Shopify options that change the contents are bundles with their own name; only the pack size is a SKU variant.
 
 ### 2.10 Time Reference
 
@@ -1075,6 +1083,7 @@ Values are right-aligned by Blender's default prop() rendering. Do not override 
 
 | **Version** | **Date** | **Change** |
 |------------|-------------|-----------------------------------------------------------------|
+| 0.27        | 2026-12-23 | Section 2.9: names for printed versions (fdm), other materials and bought-in items, which start at v1r0; the pack variant (\<N\>pack), last in the order and in the pattern; the str sub covers fasteners; three examples added (from Store). |
 | 0.26        | 2026-12-21 | Section 2.2: the build variants a closed list, -dev and -flight; -proto removed, no -edu build; SKUs leave the build variant out. Section 2.1: the storage case as the one product that is not open source. Section 2.9: the SKU scheme approved 2026-12-09 and amended 2026-12-10 (from Dev Kits) – the only scheme; cat a closed list with edu for products intended for educational use and flight only with a flight claim; sub a closed list per cat; names from the repository, a different design a different name, bundles as items of their own, color in the name; the variant list and its order; the validation pattern and its two extra checks; the Shopify mapping; the examples corrected (adcs, the magnetorquer at v1r2, the 1U Education Kit, the deployer in the name, tag as a sub). |
 | 0.25        | 2026-12-09 | Section 2.6: stack boards (in the XY plane) face F.Cu toward Zp wherever possible; side panels and bacBus interconnects not covered; the Dev Kit v1r2 Zm Z-End Breadboard as the known exception (decided 2026-12-08, from Dev Kits via Docs). |
 | 0.24        | 2026-12-08 | Section 2.2: the release grouping rule – variants that always change together share one tag, variants that change on their own get one each (decided 2026-12-08, from bac-structure). Section 2.11: the release summary template named in bac-design `templates/hardware/`, where the board README, release summary and PCBWay templates moved from bac-docs `templates/`. |
