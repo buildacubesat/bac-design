@@ -1,6 +1,6 @@
 # BAC Structure Release Checklist
 
-The steps for releasing one or more structure parts from a bac-structure feature branch. Modelled on the BAC Hardware Release Checklist; conventions: Project & Tooling Guide §2.1 (licensing), §2.2 (versioning and merging), §2.3 (STEP and 3MF metadata), §2.11 (status labels), §2.12 (sign-off). Git is this checklist's history.
+The steps for releasing one or more structure parts from a bac-structure feature branch. Modeled on the BAC Hardware Release Checklist; conventions: Project & Tooling Guide §2.1 (licensing), §2.2 (versioning and merging), §2.3 (STEP and 3MF metadata), §2.11 (status labels), §2.12 (sign-off). Git is this checklist's history.
 
 A release is one tag per part. Variants that always change together share one tag: a change to one variant would also be made to all others (all rail sizes and edges, all PCB holder lengths, the deployment switch parts). Variants that change on their own get one tag each (end pieces, EPS bay, heatsinks). The tag is the part's docs URL slug, `docs_url()` in its module.
 
@@ -52,7 +52,7 @@ A part's files live in `freecad26/[part]/` (FreeCAD 26.3, as `kicad10/` in bac-h
    ```
    PART=[family] VARIANT=[variants] freecadcmd generator/release.py
    ```
-   *Writes `freecad26/[part]/releases/[version]/artifacts/` – the files you upload in step 18: STEP (anodised parts as `-dev` and `-flight` machining sizes), drawings, 3MF and STL for printed parts, the render, the ordering instructions – with `dfm-report.md` and `sha256sums` next to `artifacts/`. It drafts the release summary as `freecad26/[part]/releases/[version].md`; if that file exists, it is not overwritten and the new draft goes to `summary-draft.md` beside it. The run ends with `0 open DFM finding(s)`: fix a finding, or accept it in the module's `DFM_ACCEPTED` with the reason.*
+   *Writes `freecad26/[part]/releases/[version]/artifacts/` – the files you upload in step 18: STEP (anodized parts as `-dev` and `-flight` machining sizes), drawings, 3MF and STL for printed parts, the render, the ordering instructions – with `dfm-report.md` and `sha256sums` next to `artifacts/`. It drafts the release summary as `freecad26/[part]/releases/[version].md`; if that file exists, it is not overwritten and the new draft goes to `summary-draft.md` beside it. The run ends with `0 open DFM finding(s)`: fix a finding, or accept it in the module's `DFM_ACCEPTED` with the reason.*
 
    The render `bac-[tag]-render.webp` comes from `bac-cad-preview`, which release.py calls when it is on the PATH (`RENDERS=yes` makes a missing tool an error). Install it once from the bac-utils checkout:
    ```

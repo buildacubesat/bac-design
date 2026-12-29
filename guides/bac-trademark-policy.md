@@ -1,6 +1,6 @@
 # BAC Trademark Policy
 
-**Build a CubeSat – use of the BAC name and marks** Version 1.3, 2026-11-01
+**Build a CubeSat – use of the BAC name and marks** Version 1.4, 2026-12-29
 
 **Trademark holder:** nihil.space GmbH, Bern, Switzerland  
 **Contact for permissions:** hello@buildacubesat.space
@@ -108,7 +108,8 @@ The BAC governance guides are independently versioned; this policy joins them at
 
 | **Version** | **Date** | **Change** |
 |----|----|----|
+| 1.4 | 2026-12-29 | Manuel's name written the same way throughout; no rule changes. |
 | 1.3 | 2026-11-01 | §3: software licenses listed per repository – bac-software Apache-2.0, BAC Ground AGPL-3.0, bac-utils and standalone tools MIT (Project & Tooling Guide 0.18). |
 | 1.2 | 2026-10-29 | §2: the Rocinante marks named among the BAC Marks. Headings to Title Case and American spelling throughout. |
 | 1.1 | 2026-10-27 | §2: the marks named as the Identity Guide 1.1 and the asset files do – symbol, wordmark and logo (the horizontal lockup); no stacked lockup. §3: the official files in bac-design `assets/`. |
-| 1.0 | 2026-10-27 | First version, drafted by Mänu: the BAC Marks (name, abbreviation, cube mark, wordmark and lockup) excluded from the CERN OHL-S 2.0, MIT and CC BY-SA 4.0 grants; uses allowed without permission, uses needing written permission, uses not permitted; guidance for independent manufacturers; logo presentation; nihil.space GmbH as trademark holder, hello@buildacubesat.space for requests. Referenced from the Identity Guide 1.0, the Interface Design Guide 1.0 and the Project & Tooling Guide 0.15. |
+| 1.0 | 2026-10-27 | First version, drafted by Manuel: the BAC Marks (name, abbreviation, cube mark, wordmark and lockup) excluded from the CERN OHL-S 2.0, MIT and CC BY-SA 4.0 grants; uses allowed without permission, uses needing written permission, uses not permitted; guidance for independent manufacturers; logo presentation; nihil.space GmbH as trademark holder, hello@buildacubesat.space for requests. Referenced from the Identity Guide 1.0, the Interface Design Guide 1.0 and the Project & Tooling Guide 0.15. |

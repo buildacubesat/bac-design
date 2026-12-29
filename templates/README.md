@@ -1,14 +1,14 @@
 # Templates
 
-The Build a CubeSat document templates at **v1r1**: the A4 letterhead in English and German, and the 16:9 slides template. They apply the Identity Guide as the Reference Gallery shows it (Ops by default – white paper, a monochrome hierarchy, the kicker before a mono eyebrow – and the Mission surface for the outward-facing title, divider and closing slides) and carry the v4r1 marks, which are BAC Marks of nihil.space GmbH under the [BAC Trademark Policy](../guides/bac-trademark-policy.md); the templates themselves are CC BY-SA 4.0 like the rest of the repository, the marks in them are not.
+The Build a CubeSat document templates: the A4 letterhead in English and German at **v1r2**, and the 16:9 slides template at **v1r3**. They apply the Identity Guide as the Reference Gallery shows it (Ops for the letterhead – white paper, a monochrome hierarchy, the kicker before a mono eyebrow – and Mission for the slides) and carry the v4r1 marks, which are BAC Marks of nihil.space GmbH under the [BAC Trademark Policy](../guides/bac-trademark-policy.md); the templates themselves are CC BY-SA 4.0 like the rest of the repository, the marks in them are not.
 
 ## 1. Files
 
 | File | What it is |
 | :-- | :-- |
-| `bac-letterhead-en-v1r1.docx` | A4 portrait letterhead, English: the logo and the address block in the header, a placeholder letter, the contact line and page numbers in the footer |
-| `bac-letterhead-de-v1r1.docx` | The same in German |
-| `bac-slides-template-v1r2.pptx` | 16:9 slides template: twelve layouts in the slide master and one sample slide per layout |
+| `bac-letterhead-en-v1r2.docx` | A4 portrait letterhead, English: the logo and the address block in the header, a placeholder letter, the contact line and page numbers in the footer |
+| `bac-letterhead-de-v1r2.docx` | The same in German |
+| `bac-slides-template-v1r3.pptx` | 16:9 slides template: thirteen layouts in the slide master and one sample slide per layout |
 
 ## 2. Letterhead
 
@@ -18,14 +18,14 @@ To write a letter: open the file, replace the placeholder lines, save under a ne
 
 ## 3. Slides
 
-`bac-slides-template-v1r2.pptx`, 10 × 5.625 in (16:9). Theme fonts Nunito Sans for titles and body; IBM Plex Mono on the eyebrows, figures, labels, the footer and the contact slide. Theme colors: text `#1F1F1F` / `#3F3F3F`, surfaces `#FFFFFF` / `#F9F9F9`, accents BAC Yellow, info blue, the nebula triad and green; links `#0B5CAD`.
+`bac-slides-template-v1r3.pptx`, 10 × 5.625 in (16:9). Theme fonts Nunito Sans for titles and body; IBM Plex Mono on the eyebrows, figures, labels, the footer and the contact slide. Theme colors: text `#1F1F1F` / `#3F3F3F`, surfaces `#FFFFFF` / `#F9F9F9`, accents BAC Yellow, info blue, the nebula triad and green; links `#0B5CAD`.
 
 Type scale, the guide's rem scale at body 16 pt = 1 rem: title slides 40 pt (a half-width column), section titles 44 pt, content titles 32 pt, quotes 30 pt, lead 18 pt, body 16 pt, captions and card text 14 pt, eyebrows 10 pt, labels 9 pt, footer 8 pt; the section number 88 pt in mono (`--text-5xl`), stat figures 30–44 pt in mono. Display type is Nunito Sans 500 with −0.02 em tracking, mono labels take +0.03 em.
 
 Slides are a presentation surface, so Mission (Identity Guide §7):
 
-- **Light layouts** sit on `--space-paper` `#F4F1EA`. Cards are paper wells – white 42 % over paper, flattened to `#F9F7F4` with a `#D7D3D2` edge and 10 px corners – and may carry a top rule in Orbital Teal `#0E9594`, Ion Violet `#7A5AF8` or Plasma Rose `#C64677`, one color per card, as the Tooldance media kit does.
-- **Dark layouts** sit on the nebula (`nebula.jpg`, 1920 × 1080, from the Tooldance media kit of 2026-10): titles in `--space-paper`, secondary text `--space-muted` `#8F879E`, the eyebrow in `--mission-rose-on-dark` `#DE5C8C`, dates and links in `--mission-teal-on-dark` `#1A9A99`. Dark cards are the viewport's panel color `#101421` at 75 % with a teal edge.
+- **Light layouts** sit on `--space-paper` `#F9F8F6`. Cards are paper wells – white 42 % over paper, flattened to `#FCFBFA` with a `#DBD9DC` edge and 10 px corners – and may carry a top rule in Orbital Teal `#0E9594`, Ion Violet `#7A5AF8` or Plasma Rose `#C64677`, one color per card, as the Tooldance media kit does.
+- **Dark layouts** sit on the nebula (`nebula.jpg`, 1920 × 1080, from the Tooldance media kit of 2026-10): titles in `--space-paper`, secondary text `--space-muted` `#8F879E`, the eyebrow in `--mission-rose-on-dark` `#DE5C8C`, dates and links in `--mission-teal-on-dark` `#1A9A99`. Dark cards are the viewport's panel color `#171320` at 75 % with a teal edge.
 - The kicker stays BAC Yellow on both surfaces.
 
 | Layout | For |
@@ -55,5 +55,7 @@ The templates are written by the scripts kept with [`bac-brand-assets`](https://
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| Letterhead v1r2 | 2026-12-29 | American spelling in the English placeholder address. The German letterhead moves along, its text unchanged. |
+| Slides v1r3 | 2026-12-29 | The light layouts on the Mission paper of Identity Guide 1.10, `#F9F8F6` instead of `#F4F1EA`, with the values derived from it: wells `#FCFBFA`, their edge `#DBD9DC`, the faint section numeral `#E0DEDB`. The viewport and the dark cards on `--mission-viewport-bg` `#171320` (Identity Guide §7) instead of `#101421`. The stat cards of the key figures sample end at the right margin. The layouts are unchanged. |
 | Slides v1r2 | 2026-10-30 | The slides on the Mission surfaces of the Tooldance media kit: light layouts on `--space-paper` with paper wells and nebula top rules, dark layouts on the nebula photo instead of the rendered hero, the new `TITLE_ONLY_MISSION` layout with a timeline in Orbital Teal and BAC Yellow, a quote slide with a Plasma Rose mark, portrait and photo slot, a resources card on the contact sample; the slogan "Space for everyone". The letterhead stays at v1r1. |
 | v1r1 | 2026-10-27 | First release: the letterhead redone on the v4r1 logo with Nunito Sans and IBM Plex Mono (the previous letterhead kept its layout and content, with `hello@buildacubesat.space` as the address), in English and German; the slides template with twelve layouts and a sample deck, replacing hand-placed slides on a single blank layout. |
