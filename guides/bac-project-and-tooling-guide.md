@@ -1,6 +1,6 @@
 # BAC Project & Tooling Guide
 
-**Build a CubeSat – project, software and tooling standard.** Version 0.28, 2026-12-26
+**Build a CubeSat – project, software and tooling standard.** Version 0.29, 2026-12-29
 
 This document defines engineering, software, repository, data, and implementation conventions used across the BAC project. It is the primary reference for LLMs and human contributors when creating or updating project tooling and technical workflows. The goal is consistency, not uniformity – each tool context has its own implementation constraints, but project conventions remain predictable and maintainable.
 
@@ -193,14 +193,14 @@ Results go in a \[results.\<tool\>\] table at the end, where \<tool\> is the slu
 Authorship is detected from the tool key, and failing that from a signature table that only one tool writes: \[\[modes\]\], \[sensor\] or \[storage\]. Each tool states in its loader status block what it took from a foreign profile and what it ignored.
 
 ```toml
-name = "Demo mission, 500 km SSO"
+name = "Demo mission, 525 km SSO"
 tool = "bac_link_budget"
 tool_version = "0.7.0"
 
 [orbit]
-altitude_km = 500
-inclination_deg = 97.4
-ltdn_hours = 10.5
+altitude_km = 525
+inclination_deg = 97.5
+ltdn_hours = 22.5
 epoch = "2026-09-14T00:00:00Z"
 sim_days = 7
 min_elevation_deg = 10
@@ -230,7 +230,7 @@ key = ""
 
 
 
-The BAC demo mission's planning orbit is a 500 km Sun-synchronous orbit (inclination 97.4°, LTDN 10:30); the BAC profiles shipped with the notebooks use it.
+The BAC reference orbit is a 525 km Sun-synchronous orbit (inclination 97.5°, LTAN 10:30, written as `ltdn_hours = 22.5`); the BAC profiles shipped with the notebooks use it.
 
 Reader and writer implementation for the marimo tools is in Section 4.7.
 
@@ -1083,6 +1083,7 @@ Values are right-aligned by Blender's default prop() rendering. Do not override 
 
 | **Version** | **Date** | **Change** |
 |------------|-------------|-----------------------------------------------------------------|
+| 0.29        | 2026-12-29 | Section 2.7.1: the reference orbit is 525 km, 97.5°, LTAN 10:30 (ltdn_hours = 22.5), was 500 km, 97.4°, LTDN 10:30; in the example profile and the text (decided 2026-12-16, from Utils). |
 | 0.28        | 2026-12-26 | Section 2.9: the merch size xs, in the variant list and the pattern. |
 | 0.27        | 2026-12-23 | Section 2.9: names for printed versions (fdm), other materials and bought-in items, which start at v1r0; the pack variant (\<N\>pack), last in the order and in the pattern; the str sub covers fasteners; three examples added (from Store). |
 | 0.26        | 2026-12-21 | Section 2.2: the build variants a closed list, -dev and -flight; -proto removed, no -edu build; SKUs leave the build variant out. Section 2.1: the storage case as the one product that is not open source. Section 2.9: the SKU scheme approved 2026-12-09 and amended 2026-12-10 (from Dev Kits) – the only scheme; cat a closed list with edu for products intended for educational use and flight only with a flight claim; sub a closed list per cat; names from the repository, a different design a different name, bundles as items of their own, color in the name; the variant list and its order; the validation pattern and its two extra checks; the Shopify mapping; the examples corrected (adcs, the magnetorquer at v1r2, the 1U Education Kit, the deployer in the name, tag as a sub). |
