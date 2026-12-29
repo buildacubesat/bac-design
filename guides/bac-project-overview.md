@@ -1,6 +1,6 @@
 # Build a CubeSat – Project Overview
 
-**Build a CubeSat – Consolidated project reference** Version 0.5, 2026-11-11
+**Build a CubeSat – Consolidated project reference** Version 0.6, 2026-12-29
 
 > **Space for everyone.** This document is the durable orientation reference for Build a CubeSat (BAC): what the project is, why it exists, how its major parts fit together, how it relates to nihil.space, and where authoritative detail lives.
 
@@ -205,7 +205,7 @@ Everyone in these spaces follows the **BAC Code of Conduct**.
 
 Contribution is encouraged at more than one level. Focused fixes and improvements can land directly in core repositories; independent modules, tooling and experiments can remain in contributor-owned repositories while still becoming part of the wider BAC ecosystem through documented interfaces.
 
-The project should favor **contributor-ready boundaries** over centralising every idea into one repository.
+The project should favor **contributor-ready boundaries** over centralizing every idea into one repository.
 
 ## 10. BAC and nihil.space
 
@@ -231,7 +231,7 @@ BAC should avoid publishing a long list of calendar promises as its strategic ro
 
 1.  **Make the development platform coherent end to end.** Hardware, firmware, flight software, documentation and tooling should work together as one reproducible system.
 
-2.  **Increase evidence, not just capability.** Each revision should improve testing, characterisation, traceability and understanding of failure modes.
+2.  **Increase evidence, not just capability.** Each revision should improve testing, characterization, traceability and understanding of failure modes.
 
 3.  **Mature the platform toward flight use.** Progress from development hardware through relevant-environment testing and qualification rather than skipping directly to a flight claim.
 
@@ -308,6 +308,7 @@ That is the durable roadmap.
 
 | **Version** | **Date**   | **Change**                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 |-------------|------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 0.6         | 2026-12-29 | American spelling in two places. |
 | 0.5         | 2026-11-11 | §0, §9, §13: the BAC Code of Conduct among the guides. §8: software licensed per repository – bac-software Apache-2.0, BAC Ground AGPL-3.0, bac-utils and standalone tools MIT (Project & Tooling Guide 0.18), replacing MIT for all software; no CLA, a DCO sign-off with inbound equals outbound (Project & Tooling Guide 0.20). |
 | 0.4         | 2026-10-29 | Moved from Google Drive into bac-design `guides/`. The slogan shortened to "Space for everyone". §0: the Trademark Policy and the Rocinante naming note among the guides, which live in bac-design. §1, §10: nihil.space GmbH as the legal entity. §5.1: the MicroMod carrier serves small and medium nodes. §8: mechanical parts under CERN OHL-S 2.0, documentation follows the design it describes, the marks excluded, the bac-structure relicense. §13: the docs site, the Trademark Policy and the naming note. Headings to Title Case and American spelling throughout. |
 | 0.3         | 2026-08-10 | Rewritten as a durable project overview rather than a consolidated status dump. Removed firm future dates, volatile release/commercial details, repository statistics, personal finance, contributor rosters, implementation-level factoids and the large conflict/TODO register. Reframed the roadmap as capability gates and program goals. Updated authority references to the BAC Identity Guide, BAC Interface Design Guide and BAC Project & Tooling Guide. |
